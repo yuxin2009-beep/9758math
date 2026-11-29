@@ -9,7 +9,7 @@ window.TOPIC_BANKS["6.3"] = {
   skills: [
     {
       id: "6.3.1",
-      title: "Lesson 1: Continuous Random Variables & The Normal Curve N(μ, σ²)",
+      title: "Continuous Random Variables & The Normal Curve N(μ, σ²)",
       desc: "Understanding continuous probability density models ($P(X = a) = 0$), notation $X \\sim N(\\mu, \\sigma^2)$, bell-curve symmetry about $\\mu$, and total area $= 1$.",
       prereq: null,
       interactiveLink: "interactives/6_3_lesson1.html",
@@ -17,7 +17,7 @@ window.TOPIC_BANKS["6.3"] = {
     },
     {
       id: "6.3.2",
-      title: "Lesson 2: Forward (normalcdf) & Inverse (invNorm) with Known Parameters",
+      title: "Forward (normalcdf) & Inverse (invNorm) with Known Parameters",
       desc: "Computing $P(a < X < b)$, tail probabilities, and finding cut-off values $k$ given probabilities when $\\mu$ and $\\sigma^2$ are known.",
       prereq: "6.3.1",
       interactiveLink: "interactives/6_3_lesson2.html",
@@ -25,7 +25,7 @@ window.TOPIC_BANKS["6.3"] = {
     },
     {
       id: "6.3.3",
-      title: "Lesson 3: Standard Normal Z ~ N(0, 1), Standardisation & Unknown Parameters",
+      title: "Standard Normal Z ~ N(0, 1), Standardisation & Unknown Parameters",
       desc: "Applying $Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$ and solving for unknown $\\mu$ and/or $\\sigma$ from given tail or interval probabilities.",
       prereq: "6.3.2",
       interactiveLink: "interactives/6_3_lesson3.html",
@@ -33,7 +33,7 @@ window.TOPIC_BANKS["6.3"] = {
     },
     {
       id: "6.3.4",
-      title: "Lesson 4: Linear Transformations (aX + b) & Combinations (aX + bY)",
+      title: "Linear Transformations (aX + b) & Combinations (aX + bY)",
       desc: "Applying $aX + b \\sim N(a\\mu + b, a^2\\sigma^2)$ and $aX + bY \\sim N(a\\mu_X + b\\mu_Y, a^2\\sigma_X^2 + b^2\\sigma_Y^2)$ for independent normal variables, including $X_1 + X_2$ vs $2X$.",
       prereq: "6.3.3",
       interactiveLink: "interactives/6_3_lesson4.html",
