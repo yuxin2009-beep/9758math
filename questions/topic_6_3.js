@@ -776,11 +776,3 @@ window.TOPIC_BANKS["6.3"] = {
     }
   ]
 };
-```[cite: 26, 28, 32]
-
----
-
-### How to Test Immediately
-1. Save the file above as `questions/topic_6_3.js`.
-2. Open `question_bank.html?topic=6.3` (or choose **6.3 Normal Distribution** from the top dropdown menu).
-3. All 5 micro-skills (`6.3.1` through `6.3.5`) and 16 graded prelim questions—with exact trap diagnostics and worked LaTeX solutions—will load right away.
