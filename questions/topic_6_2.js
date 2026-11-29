@@ -9,7 +9,7 @@ window.TOPIC_BANKS["6.2"] = {
   skills: [
     {
       id: "6.2.1",
-      title: "Lesson 1: Discrete Random Variables & Probability Distributions",
+      title: "Discrete Random Variables & Probability Distributions",
       desc: "Constructing probability distribution tables, verifying $\\sum P(X = x) = 1$ with $P(X = x) \\ge 0$, and finding unknown constants.",
       prereq: null,
       interactiveLink: "interactives/6_2_lesson1.html",
@@ -17,7 +17,7 @@ window.TOPIC_BANKS["6.2"] = {
     },
     {
       id: "6.2.2",
-      title: "Lesson 2: Expectation E(X), Variance Var(X) & Standard Deviation",
+      title: "Expectation E(X), Variance Var(X) & Standard Deviation",
       desc: "Computing $E(X) = \\sum x P(X = x)$, $E(X^2) = \\sum x^2 P(X = x)$, and $\\text{Var}(X) = E(X^2) - [E(X)]^2$.",
       prereq: "6.2.1",
       interactiveLink: "interactives/6_2_lesson2.html",
@@ -25,7 +25,7 @@ window.TOPIC_BANKS["6.2"] = {
     },
     {
       id: "6.2.3",
-      title: "Lesson 3: Linear Transformations & Fair Games: E(aX + b) & Var(aX + b)",
+      title: "Linear Transformations & Fair Games: E(aX + b) & Var(aX + b)",
       desc: "Applying $E(aX + b) = aE(X) + b$ and $\\text{Var}(aX + b) = a^2\\text{Var}(X)$, and determining entry fees for fair games ($E(\\text{Net Profit}) = 0$).",
       prereq: "6.2.2",
       interactiveLink: "interactives/6_2_lesson3.html",
@@ -33,7 +33,7 @@ window.TOPIC_BANKS["6.2"] = {
     },
     {
       id: "6.2.4",
-      title: "Lesson 4: Independent Observations: X₁ + X₂ vs. 2X & Sample Mean X̄",
+      title: "Independent Observations: X₁ + X₂ vs. 2X & Sample Mean X̄",
       desc: "Distinguishing $\\text{Var}(X_1 + X_2) = 2\\text{Var}(X)$ from $\\text{Var}(2X) = 4\\text{Var}(X)$, and $\\text{Var}(\\overline{X}) = \\frac{\\text{Var}(X)}{n}$.",
       prereq: "6.2.3",
       interactiveLink: "interactives/6_2_lesson4.html",
@@ -41,7 +41,7 @@ window.TOPIC_BANKS["6.2"] = {
     },
     {
       id: "6.2.5",
-      title: "Lesson 5: The Binomial Distribution B(n, p) & Modelling Conditions",
+      title: "The Binomial Distribution B(n, p) & Modelling Conditions",
       desc: "Stating the four binomial assumptions in context (fixed $n$, binary outcome, constant $p$, independence) and evaluating $P(X = r)$ and $P(X \\le r)$.",
       prereq: "6.2.1",
       interactiveLink: "interactives/6_2_lesson5.html",
@@ -49,7 +49,7 @@ window.TOPIC_BANKS["6.2"] = {
     },
     {
       id: "6.2.6",
-      title: "Lesson 6: Binomial Mean, Variance, Mode & Unknown Parameters (n or p)",
+      title: "Binomial Mean, Variance, Mode & Unknown Parameters (n or p)",
       desc: "Using $E(X) = np$, $\\text{Var}(X) = np(1 - p)$, finding the modal value of $X \\sim B(n, p)$, and solving for unknown $n$ or $p$.",
       prereq: "6.2.5",
       interactiveLink: "interactives/6_2_lesson6.html",
