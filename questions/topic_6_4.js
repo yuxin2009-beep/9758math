@@ -9,7 +9,7 @@ window.TOPIC_BANKS["6.4"] = {
   skills: [
     {
       id: "6.4.1",
-      title: "Lesson 1: Populations, Simple Random Sampling & Sample Mean X̄",
+      title: "Populations, Simple Random Sampling & Sample Mean X̄",
       desc: "Defining population and simple random sample in context (equal selection probability and independence) and properties $E(\\overline{X}) = \\mu$, $\\text{Var}(\\overline{X}) = \\frac{\\sigma^2}{n}$.",
       prereq: null,
       interactiveLink: "interactives/6_4_lesson1.html",
@@ -17,7 +17,7 @@ window.TOPIC_BANKS["6.4"] = {
     },
     {
       id: "6.4.2",
-      title: "Lesson 2: Sample Mean from a Normal Population (X̄ vs. nX)",
+      title: "Sample Mean from a Normal Population (X̄ vs. nX)",
       desc: "Applying exact distribution $\\overline{X} \\sim N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$ when $X \\sim N(\\mu, \\sigma^2)$, contrasting $\\overline{X}$ with $nX$, and finding minimum $n$.",
       prereq: "6.4.1",
       interactiveLink: "interactives/6_4_lesson2.html",
@@ -25,7 +25,7 @@ window.TOPIC_BANKS["6.4"] = {
     },
     {
       id: "6.4.3",
-      title: "Lesson 3: The Central Limit Theorem (CLT) for Non-Normal Distributions",
+      title: "The Central Limit Theorem (CLT) for Non-Normal Distributions",
       desc: "Using CLT to approximate $\\overline{X} \\approx N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$ and sample sums $\\sum X_i \\approx N(n\\mu, n\\sigma^2)$ when $n$ is sufficiently large ($n \\ge 30$).",
       prereq: "6.4.2",
       interactiveLink: "interactives/6_4_lesson3.html",
@@ -33,7 +33,7 @@ window.TOPIC_BANKS["6.4"] = {
     },
     {
       id: "6.4.4",
-      title: "Lesson 4: Unbiased Estimates (x̄ & s²) from Raw & Coded Data",
+      title: "Unbiased Estimates (x̄ & s²) from Raw & Coded Data",
       desc: "Computing unbiased estimates $\\bar{x} = \\frac{\\sum x}{n}$ and $s^2 = \\frac{1}{n-1}\\left(\\sum x^2 - \\frac{(\\sum x)^2}{n}\\right)$ from raw summaries or coded summaries $\\sum(x - a)$ and $\\sum(x - a)^2$.",
       prereq: "6.4.1",
       interactiveLink: "interactives/6_4_lesson4.html",
