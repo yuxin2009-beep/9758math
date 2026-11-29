@@ -9,7 +9,7 @@ window.TOPIC_BANKS["6.1"] = {
   skills: [
     {
       id: "6.1.1",
-      title: "Lesson 1: Counting Principles, ^nP_r & ^nC_r",
+      title: "Counting Principles, ^nP_r & ^nC_r",
       desc: "Applying addition and multiplication principles, distinguishing ordered selections ($^nP_r$) from unordered selections ($^nC_r$), and handling basic grouping.",
       prereq: null,
       interactiveLink: "interactives/6_1_lesson1.html",
@@ -17,7 +17,7 @@ window.TOPIC_BANKS["6.1"] = {
     },
     {
       id: "6.1.2",
-      title: "Lesson 2: Constrained Arrangements: Lines, Circles & Repetition",
+      title: "Constrained Arrangements: Lines, Circles & Repetition",
       desc: "Arranging objects in a line or circle ($(n-1)!$), repeated identical objects ($\\frac{n!}{n_1!n_2!\\dots}$), grouping together, and slotting separated items.",
       prereq: "6.1.1",
       interactiveLink: "interactives/6_1_lesson2.html",
@@ -25,7 +25,7 @@ window.TOPIC_BANKS["6.1"] = {
     },
     {
       id: "6.1.3",
-      title: "Lesson 3: Probability Laws, Venn Diagrams & Independence",
+      title: "Probability Laws, Venn Diagrams & Independence",
       desc: "Using $P(A') = 1 - P(A)$, $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, testing mutually exclusive ($P(A \\cap B) = 0$) vs independent ($P(A \\cap B) = P(A)P(B)$) events.",
       prereq: "6.1.1",
       interactiveLink: "interactives/6_1_lesson3.html",
@@ -33,7 +33,7 @@ window.TOPIC_BANKS["6.1"] = {
     },
     {
       id: "6.1.4",
-      title: "Lesson 4: Conditional Probability & Tree Diagrams",
+      title: "Conditional Probability & Tree Diagrams",
       desc: "Evaluating $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$, probability trees without replacement, and Bayes-type reverse conditional probabilities.",
       prereq: "6.1.3",
       interactiveLink: "interactives/6_1_lesson4.html",
@@ -41,7 +41,7 @@ window.TOPIC_BANKS["6.1"] = {
     },
     {
       id: "6.1.5",
-      title: "Lesson 5: Combinatorial Probability Synthesis",
+      title: "Combinatorial Probability Synthesis",
       desc: "Combining $^nC_r$ / $^nP_r$ counting techniques with conditional probability and complementary counting.",
       prereq: "6.1.2",
       interactiveLink: "interactives/6_1_lesson5.html",
