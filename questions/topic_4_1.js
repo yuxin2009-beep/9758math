@@ -9,7 +9,7 @@ window.TOPIC_BANKS["4.1"] = {
   skills: [
     {
       id: "4.1.1",
-      title: "Lesson 1: Cartesian Form, Arithmetic Operations & Complex Conjugates",
+      title: "Cartesian Form, Arithmetic Operations & Complex Conjugates",
       desc: "Performing addition, subtraction, multiplication, and division ($\\frac{a+bi}{c+di}$) in Cartesian form $x + iy$, equating real and imaginary parts, and applying conjugate properties ($z + z^* = 2\\text{Re}(z)$, $zz^* = |z|^2$).",
       prereq: null,
       interactiveLink: "interactives/4_1_lesson1.html",
@@ -17,7 +17,7 @@ window.TOPIC_BANKS["4.1"] = {
     },
     {
       id: "4.1.2",
-      title: "Lesson 2: Argand Diagram, Modulus & Principal Argument",
+      title: "Argand Diagram, Modulus & Principal Argument",
       desc: "Representing $z = x + iy$ geometrically on an Argand diagram, calculating $|z| = \\sqrt{x^2 + y^2}$ and principal argument $\\arg(z) \\in (-\\pi, \\pi]$ across all four quadrants, and applying $|z_1 z_2| = |z_1||z_2|$, $\\arg(z_1 z_2) = \\arg(z_1) + \\arg(z_2)$.",
       prereq: "4.1.1",
       interactiveLink: "interactives/4_1_lesson2.html",
@@ -25,7 +25,7 @@ window.TOPIC_BANKS["4.1"] = {
     },
     {
       id: "4.1.3",
-      title: "Lesson 3: Conjugate Root Theorem & Polynomial Equations",
+      title: "Conjugate Root Theorem & Polynomial Equations",
       desc: "Applying the Conjugate Root Theorem ($f(z_0) = 0 \\Rightarrow f(z_0^*) = 0$ for polynomials with real coefficients), quadratic factorisation, and solving simultaneous or substituted polynomial equations in Cartesian form.",
       prereq: "4.1.1",
       interactiveLink: "interactives/4_1_lesson3.html",
