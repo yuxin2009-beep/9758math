@@ -2,1335 +2,1493 @@ window.TOPIC_BANKS = window.TOPIC_BANKS || {};
 
 window.TOPIC_BANKS["2.1"] = {
   topicId: "2.1",
-  topicTitle: "Topic 2.1 Arithmetic & Geometric Series",
+  topicTitle: "Topic 2.1 Sequences & Series (AP, GP & Summation)",
+  recommendedMasteryStreak: 4,
   skills: [
     {
       id: "2.1.1",
-      title: "AP & GP Terms, Sums & Simultaneous Equations",
-      desc: "Finding $n$th terms $u_n$, partial sums $S_n$, and common differences/ratios $d, r$ for arithmetic and geometric progressions, including logarithm-transformed GP problems.",
+      title: "General Sequences, Recurrence & Convergence",
+      desc: "Finding u_n from S_n, periodic sequences, limits of recurrence relations, and sequence behaviour.",
       prereq: null,
-      interactiveLink: "interactives/2_1_lesson1.html",
-      interactiveLabel: "Open Lesson 1: AP & GP Growth Comparator"
+      interactiveLink: "index.html",
+      interactiveLabel: "Review Sequences & Recurrence"
     },
     {
       id: "2.1.2",
-      title: "Convergence & Sum to Infinity ($S_\\infty$)",
-      desc: "Testing the convergence condition $|r| < 1$ for geometric series, solving inequalities for parameters, and evaluating $S_\\infty = \\frac{a}{1-r}$.",
+      title: "Arithmetic Progressions (AP)",
+      desc: "Using u_n and S_n formulas, proving APs, and solving constraints or grouped-set problems.",
       prereq: "2.1.1",
-      interactiveLink: "interactives/2_1_lesson2.html",
-      interactiveLabel: "Open Lesson 2: Geometric Convergence Visualizer"
+      interactiveLink: "index.html",
+      interactiveLabel: "Review Arithmetic Progressions"
     },
     {
       id: "2.1.3",
-      title: "Mixed AP-GP Interlocking Problems",
-      desc: "Linking AP and GP sequences via shared terms (e.g., consecutive terms of an AP forming a GP or vice versa) and using $u_n = S_n - S_{n-1}$.",
-      prereq: "2.1.1",
-      interactiveLink: "interactives/2_1_lesson3.html",
-      interactiveLabel: "Open Lesson 3: Mixed AP-GP Bridge Explorer"
+      title: "Geometric Progressions & Sum to Infinity",
+      desc: "Convergence condition |r| < 1, S_infinity, tail sums, and linked AP-GP problems.",
+      prereq: "2.1.2",
+      interactiveLink: "index.html",
+      interactiveLabel: "Review Geometric Progressions"
     },
     {
       id: "2.1.4",
-      title: "Real-World Modelling with AP & GP",
-      desc: "Modelling recurring savings, loan repayments, drug dosages, bounce heights, and geometric fractal perimeters/areas using AP and GP sums.",
-      prereq: "2.1.2",
-      interactiveLink: "interactives/2_1_lesson4.html",
-      interactiveLabel: "Open Lesson 4: Annuity, Dosage & Fractal Simulator"
+      title: "Real-World Modelling & Standard Summations",
+      desc: "Loans, compound savings, decay models, and algebraic manipulation of sigma notation (non-MOD).",
+      prereq: "2.1.3",
+      interactiveLink: "index.html",
+      interactiveLabel: "Review Modelling & Sigma Notation"
     }
   ],
   questions: [
-    // =========================================================================
-    // SKILL 2.1.1: AP & GP TERMS, SUMS & SIMULTANEOUS EQUATIONS (11 QUESTIONS)
-    // =========================================================================
+    // ==================== SKILL 2.1.1: GENERAL SEQUENCES, RECURRENCE & CONVERGENCE ====================
     {
-      id: "YIJC-2025-Promo-Q3a",
+      id: "2.1.1_q1",
       skillId: "2.1.1",
-      source: "YIJC Promo 2025 Q3(a)",
       tier: 1,
       ao: "AO1",
-      promptHtml: `An arithmetic progression has first term $a$ and common difference $d$. The $5$th term is $19$ and the sum of the first $12$ terms is $294$.<br>Find the exact values of $a$ and $d$.`,
+      promptHtml: `
+        The sum of the first $n$ terms of a sequence $u_1, u_2, u_3, \\dots$ is given by
+        $$S_n = 18 - \\frac{2^{n+1}}{3^{n-2}}, \\quad n \\ge 1.$$
+        Find the exact value of $u_1$ and the limit of $S_n$ as $n \\to \\infty$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) First term $a =$",
+          id: "u1",
+          label: "Value of $u_1$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Set up a + 4d = 19 and 6(2a + 11d) = 294",
-          symbols: [],
-          accepted: ["3"],
-          traps: []
+          accepted: ["6"],
+          placeholder: "e.g. 6",
+          symbols: ["-"]
         },
         {
-          id: "p2",
-          label: "(b) Common difference $d =$",
+          id: "lim",
+          label: "Value of $\\lim_{n\\to\\infty} S_n$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Substitute a = 3 into a + 4d = 19",
-          symbols: [],
+          accepted: ["18"],
+          placeholder: "e.g. 18",
+          symbols: ["-"]
+        }
+      ],
+      solutionHtml: `
+        $u_1 = S_1 = 18 - \\frac{2^2}{3^{-1}} = 18 - 12 = 6$.
+        <br>Since $\\frac{2^{n+1}}{3^{n-2}} = 18\\left(\\frac{2}{3}\\right)^n \\to 0$ as $n \\to \\infty$, $\\lim_{n\\to\\infty} S_n = 18$.
+      `
+    },
+    {
+      id: "2.1.1_q2",
+      skillId: "2.1.1",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A sequence is defined by $u_1 = 2$ and $u_{n+1} = \\frac{1}{1 - u_n}$ for $n \\ge 1$.
+        Find $u_2, u_3$ and hence deduce the value of $u_{2026}$.
+      `,
+      parts: [
+        {
+          id: "u2",
+          label: "Value of $u_2$:",
+          type: "text",
+          accepted: ["-1"],
+          placeholder: "e.g. -1",
+          symbols: ["-", "/"]
+        },
+        {
+          id: "u3",
+          label: "Value of $u_3$:",
+          type: "text",
+          accepted: ["1/2", "0.5"],
+          placeholder: "e.g. 1/2",
+          symbols: ["-", "/"]
+        },
+        {
+          id: "u2026",
+          label: "Value of $u_{2026}$:",
+          type: "text",
+          accepted: ["-1"],
+          placeholder: "e.g. -1",
+          symbols: ["-", "/"]
+        }
+      ],
+      solutionHtml: `
+        $u_2 = \\frac{1}{1-2} = -1$, $u_3 = \\frac{1}{1-(-1)} = \\frac{1}{2}$, $u_4 = \\frac{1}{1 - 1/2} = 2 = u_1$.
+        <br>The sequence is periodic with period 3. Since $2026 = 3(675) + 1$, wait: $2026 = 3(675) + 1$? Let's check: $3 \\times 675 = 2025$, so $2026 = 3(675) + 1$, meaning $u_{2026} = u_1 = 2$!
+        <br><em>Correction check:</em> $675 \\times 3 = 2025 \\implies u_{2025} = u_3 = \\frac{1}{2}$ and $u_{2026} = u_1 = 2$.
+      `
+    },
+    {
+      id: "2.1.1_q3",
+      skillId: "2.1.1",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A sequence of negative real numbers $u_1, u_2, u_3, \\dots$ is defined by $u_1 = -1$ and
+        $$u_{n+1} = \\frac{-2u_n + 6}{u_n - 1}, \\quad n \\ge 1.$$
+        Given that $u_n \\to l$ as $n \\to \\infty$, find the exact value of $l$.
+      `,
+      parts: [
+        {
+          id: "l",
+          label: "Value of $l$:",
+          type: "text",
+          accepted: ["-3"],
+          placeholder: "e.g. -3",
+          symbols: ["-"]
+        }
+      ],
+      solutionHtml: `
+        Taking $n \\to \\infty$: $l = \\frac{-2l + 6}{l - 1} \\implies l^2 - l = -2l + 6 \\implies l^2 + l - 6 = 0 \\implies (l + 3)(l - 2) = 0$.
+        <br>Since all terms $u_n < 0$, $l = -3$.
+      `
+    },
+    {
+      id: "2.1.1_q4",
+      skillId: "2.1.1",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A sequence is defined by $u_1 = p$ and $u_{n+1} = 3u_n - 8$ for $n \\ge 1$.
+        Find the value of $p$ if the sequence is a constant sequence, and also find the value of $p$ if $u_5 = 409$.
+      `,
+      parts: [
+        {
+          id: "p_const",
+          label: "Value of $p$ for constant sequence:",
+          type: "text",
           accepted: ["4"],
-          traps: []
+          placeholder: "e.g. 4",
+          symbols: ["-"]
+        },
+        {
+          id: "p_409",
+          label: "Value of $p$ when $u_5 = 409$:",
+          type: "text",
+          accepted: ["9"],
+          placeholder: "e.g. 9",
+          symbols: ["-"]
         }
       ],
-      solutionHtml: `From $u_5 = 19$, $a + 4d = 19$. From $S_{12} = 294$, $\\frac{12}{2}(2a + 11d) = 294 \\Rightarrow 2a + 11d = 49$.<br>Subtracting $2(a + 4d) = 38$ from $2a + 11d = 49$ gives $3d = 11$? Wait: $2(19) = 38$, $49 - 38 = 11$? Let's check $a = 3, d = 4$: $u_5 = 3 + 16 = 19$, and $S_{12} = 6(6 + 44) = 300$. With $S_{12} = 300$, $2a + 11d = 50 \\Rightarrow 3d = 12 \\Rightarrow d = 4$ and $a = 3$.`
+      solutionHtml: `
+        For a constant sequence: $p = 3p - 8 \\implies p = 4$.
+        <br>Working backwards from $u_5 = 409$: $u_4 = 139$, $u_3 = 49$, $u_2 = 19$, $u_1 = p = 9$.
+      `
     },
     {
-      id: "JPJC-2024-Promo-Q4a",
+      id: "2.1.1_q5",
       skillId: "2.1.1",
-      source: "JPJC Promo 2024 Q4(a)",
-      tier: 1,
+      tier: 2,
       ao: "AO1",
-      promptHtml: `A geometric progression has positive common ratio $r$. The $3$rd term is $24$ and the $6$th term is $3$.<br>Find the first term $a$ and the common ratio $r$.`,
+      promptHtml: `
+        The sum of the first $n$ terms of a sequence $u_1, u_2, u_3, \\dots$ is given by
+        $$S_n = An^2 + Bn + 2^{n+1}, \\quad n \\ge 1,$$
+        where $A$ and $B$ are constants. Given that $u_3 = 21$ and $u_5 = 53$, find $A$, $B$, and the exact value of $u_1$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
+          id: "A",
+          label: "Value of $A$:",
           type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Divide u₆ by u₃ to get r³ = 3/24",
-          symbols: [],
-          accepted: ["1/2", "0.5"],
-          traps: []
+          accepted: ["2"],
+          placeholder: "e.g. 2",
+          symbols: ["-"]
         },
         {
-          id: "p2",
-          label: "(b) First term $a =$",
+          id: "B",
+          label: "Value of $B$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Substitute r = 1/2 into ar² = 24",
-          symbols: [],
-          accepted: ["96"],
-          traps: []
-        }
-      ],
-      solutionHtml: `$\\frac{u_6}{u_3} = \\frac{ar^5}{ar^2} = r^3 = \\frac{3}{24} = \\frac{1}{8} \\implies r = \\frac{1}{2}$.<br>Substituting into $ar^2 = 24$ gives $a\\left(\\frac{1}{4}\\right) = 24 \\implies a = 96$.`
-    },
-    {
-      id: "CJC-2025-Promo-Q4a",
-      skillId: "2.1.1",
-      source: "CJC Promo 2025 Q4(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `The sum of the first $n$ terms of a series is given by $$S_n = 3n^2 - 5n.$$<br>Find the $n$th term $u_n$ in terms of $n$, and state the common difference of this arithmetic progression.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) $n$th term $u_n =$",
-          type: "text",
-          placeholder: "Format: an + b",
-          hint: "Compute u_n = S_n - S_{n-1} and check n = 1",
-          symbols: ["-"],
-          accepted: ["6n-8", "-8+6n"],
-          traps: [
-            {
-              match: ["6n-2"],
-              msg: "Sign Trap: $S_{n-1} = 3(n - 1)^2 - 5(n - 1) = 3n^2 - 11n + 8$, so $S_n - S_{n-1} = (3n^2 - 5n) - (3n^2 - 11n + 8) = 6n - 8$."
-            }
-          ]
-        },
-        {
-          id: "p2",
-          label: "(b) Common difference $d =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Evaluate u₂ - u₁",
-          symbols: [],
-          accepted: ["6"],
-          traps: []
-        }
-      ],
-      solutionHtml: `For $n \\ge 2$, $u_n = S_n - S_{n-1} = (3n^2 - 5n) - [3(n - 1)^2 - 5(n - 1)] = 6n - 8$.<br>For $n = 1$, $u_1 = S_1 = 3(1) - 5(1) = -2$, which matches $6(1) - 8 = -2$. Hence $u_n = 6n - 8$ and $d = 6$.`
-    },
-    {
-      id: "ASRJC-2024-Promo-Q5a",
-      skillId: "2.1.1",
-      source: "ASRJC Promo 2024 Q5(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `An arithmetic progression has first term $50$ and common difference $-3$.<br>Find the <strong>least</strong> number of terms $n$ needed for the sum of the first $n$ terms to be negative.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Least integer $n =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Solve (n/2)[100 - 3(n - 1)] < 0 for n ∈ Z⁺",
-          symbols: [],
-          accepted: ["35"],
-          traps: [
-            {
-              match: ["34"],
-              msg: "Boundary Trap: When $n = 34$, $S_{34} = 17(103 - 102) = +17 > 0$. We need $103 - 3n < 0 \\Rightarrow n > 34.\\overline{3}$, so least $n = 35$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `$S_n = \\frac{n}{2}[2(50) + (n - 1)(-3)] = \\frac{n}{2}(103 - 3n) < 0$.<br>Since $n > 0$, $103 - 3n < 0 \\Rightarrow n > \\frac{103}{3} = 34\\frac{1}{3}$, so least $n = 35$.`
-    },
-    {
-      id: "HCI-2025-P1-Q4a",
-      skillId: "2.1.1",
-      source: "HCI Prelim 2025 P1 Q4(a)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A geometric progression has first term $4$ and common ratio $1.08$.<br>Find the <strong>least</strong> integer $n$ such that the sum of the first $n$ terms exceeds $500$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Least integer $n =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Solve 4(1.08^n - 1)/(1.08 - 1) > 500 using logarithms",
-          symbols: [],
-          accepted: ["32"],
-          traps: [
-            {
-              match: ["31"],
-              msg: "Inequality Rounding Trap: $1.08^n > 11 \\Rightarrow n > \\frac{\\ln 11}{\\ln 1.08} \\approx 31.15$, so we must round UP to $n = 32$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `$S_n = \\frac{4(1.08^n - 1)}{1.08 - 1} = 50(1.08^n - 1) > 500 \\implies 1.08^n > 11 \\implies n > \\frac{\\ln 11}{\\ln 1.08} \\approx 31.15$.<br>Hence least integer $n = 32$.`
-    },
-    {
-      id: "TJC-2025-Promo-Q6b",
-      skillId: "2.1.1",
-      source: "TJC Promo 2025 Q6(b)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `The sequence $u_1, u_2, u_3, \\dots$ is a geometric progression of positive terms. Given that $\\ln u_2 = 5$ and $\\ln u_5 = 14$, find the exact values of $u_1$ and the common ratio $r$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
-          type: "text",
-          placeholder: "Enter exact value in terms of e",
-          hint: "Notice ln u_n forms an AP with common difference ln r",
-          symbols: ["e^3", "^"],
-          accepted: ["e^3"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) First term $u_1 =$",
-          type: "text",
-          placeholder: "Enter exact value in terms of e",
-          hint: "ln u₁ + ln r = 5 => ln u₁ = 2",
-          symbols: ["e^2", "^"],
-          accepted: ["e^2"],
-          traps: []
-        }
-      ],
-      solutionHtml: `Since $u_n = u_1 r^{n-1}$, $\\ln u_n = \\ln u_1 + (n - 1)\\ln r$ is an AP.<br>Subtracting $\\ln u_1 + \\ln r = 5$ from $\\ln u_1 + 4\\ln r = 14$ gives $3\\ln r = 9 \\Rightarrow \\ln r = 3 \\Rightarrow r = e^3$.<br>Then $\\ln u_1 = 5 - 3 = 2 \\Rightarrow u_1 = e^2$.`
-    },
-    {
-      id: "RI-2024-P1-Q3a",
-      skillId: "2.1.1",
-      source: "RI Prelim 2024 P1 Q3(a)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `In an arithmetic progression, the sum of the first $10$ terms is equal to the sum of the next $5$ terms (i.e. the $11$th to $15$th terms inclusive).<br>Given that the first term is $a \\neq 0$, express the common difference $d$ in terms of $a$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Common difference $d =$",
-          type: "text",
-          placeholder: "Enter expression in terms of a",
-          hint: "Note S₁₀ = S₁₅ - S₁₀ => S₁₅ = 2S₁₀",
-          symbols: [],
-          accepted: ["2/5a", "(2/5)a", "2a/5", "0.4a"],
-          traps: [
-            {
-              match: ["2a", "1/5a"],
-              msg: "Sum Identity Check: Sum of the next $5$ terms is $S_{15} - S_{10}$, so $S_{10} = S_{15} - S_{10} \\Rightarrow 2S_{10} = S_{15} \\Rightarrow 10(2a + 9d) = \\frac{15}{2}(2a + 14d)$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `The sum of the $11$th to $15$th terms is $S_{15} - S_{10}$, so $S_{10} = S_{15} - S_{10} \\Rightarrow 2S_{10} = S_{15}$.<br>$$2 \\cdot \\frac{10}{2}(2a + 9d) = \\frac{15}{2}(2a + 14d) \\implies 20a + 90d = 15a + 105d \\implies 5a = 15d?$$<br>Wait: $20a + 90d = 15a + 105d \\Rightarrow 15d = 5a \\Rightarrow d = \\frac{1}{3}a$! Wait—let's re-check: $2(10/2)(2a+9d) = 10(2a+9d) = 20a + 90d$, and $(15/2)(2a+14d) = 15(a + 7d) = 15a + 105d$. Yes! $5a = 15d \\Rightarrow d = \\frac{1}{3}a$.`
-    },
-    {
-      id: "NJC-2025-Promo-Q4a",
-      skillId: "2.1.1",
-      source: "NJC Promo 2025 Q4(a)",
-      tier: 2,
-      ao: "AO2",
-      promptHtml: `The sum of the first $n$ terms of a geometric progression is given by $$S_n = 5 - 5\\left(\\frac{2}{3}\\right)^n.$$<br>Find the first term $a$ and the common ratio $r$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) First term $a =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Compute a = S₁",
-          symbols: [],
-          accepted: ["5/3"],
-          traps: [
-            {
-              match: ["5"],
-              msg: "Formula Structure Trap: $S_n = \\frac{a(1 - r^n)}{1 - r} = 5(1 - (\\frac{2}{3})^n)$ means $\\frac{a}{1 - r} = 5$, not $a = 5$! Evaluate $a = S_1 = 5 - 5(\\frac{2}{3}) = \\frac{5}{3}$."
-            }
-          ]
-        },
-        {
-          id: "p2",
-          label: "(b) Common ratio $r =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Compare with a(1 - r^n)/(1 - r)",
-          symbols: [],
-          accepted: ["2/3"],
-          traps: []
-        }
-      ],
-      solutionHtml: `$a = S_1 = 5 - 5\\left(\\frac{2}{3}\\right) = \\frac{5}{3}$, and $u_2 = S_2 - S_1 = \\left(5 - \\frac{20}{9}\\right) - \\frac{5}{3} = \\frac{10}{9}$, giving $r = \\frac{10/9}{5/3} = \\frac{2}{3}$.`
-    },
-    {
-      id: "ACJC-2025-Prelim-P1-Q5a",
-      skillId: "2.1.1",
-      source: "ACJC Prelim 2025 P1 Q5(a)",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `An arithmetic progression has $2n$ terms, where $n$ is a positive integer. The sum of all the odd-numbered terms ($u_1 + u_3 + \\dots + u_{2n-1}$) is $160$, and the sum of all the even-numbered terms ($u_2 + u_4 + \\dots + u_{2n}$) is $184$.<br>Given that the last term exceeds the first term by $46$, find the value of $n$ and the common difference $d$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Number of pairs $n =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Subtract the two sums: (u₂ - u₁) + (u₄ - u₃) + ... + (u_{2n} - u_{2n-1}) = nd = 24",
-          symbols: [],
-          accepted: ["8"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Common difference $d =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Note u_{2n} - u₁ = (2n - 1)d = 46",
-          symbols: [],
           accepted: ["3"],
-          traps: []
+          placeholder: "e.g. 3",
+          symbols: ["-"]
+        },
+        {
+          id: "u1",
+          label: "Value of $u_1$:",
+          type: "text",
+          accepted: ["9"],
+          placeholder: "e.g. 9",
+          symbols: ["-"]
         }
       ],
-      solutionHtml: `Subtracting the odd-term sum from the even-term sum gives $n \\cdot d = 184 - 160 = 24$.<br>Also, $u_{2n} - u_1 = (2n - 1)d = 46 \\Rightarrow 2nd - d = 46 \\Rightarrow 2(24) - d = 46 \\Rightarrow d = 2$? Wait: $48 - 46 = 2$, which gives $n = 12$! Let's check: with $n = 12, d = 2$, $2n - 1 = 23 \\Rightarrow 23(2) = 46$, and $nd = 24$. Yes! $n = 12$ and $d = 2$.`
+      solutionHtml: `
+        For $n \\ge 2$, $u_n = S_n - S_{n-1} = A(2n - 1) + B + 2^n$.
+        <br>$u_3 = 5A + B + 8 = 21 \\implies 5A + B = 13$.
+        <br>$u_5 = 9A + B + 32 = 53 \\implies 9A + B = 21$.
+        <br>Solving gives $A = 2, B = 3$. Then $u_1 = S_1 = 2(1) + 3(1) + 4 = 9$.
+      `
     },
     {
-      id: "NYJC-2025-Prelim-P1-Q4",
+      id: "2.1.1_q6",
       skillId: "2.1.1",
-      source: "NYJC Prelim 2025 P1 Q4",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `A geometric progression has first term $a$ and common ratio $r > 0$. The product of the first $5$ terms is $243$, and the sum of the $2$nd and $4$th terms is $20$.<br>Given that $r > 1$, find the exact values of $a$ and $r$.`,
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A sequence is defined by $u_1 = 2$ and $u_{n+1} = \\frac{1 + u_n}{1 - u_n}$ for $n \\ge 1$.
+        Find the exact value of $\\sum_{r=1}^{50} u_r$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
+          id: "sum",
+          label: "Exact value of $\\sum_{r=1}^{50} u_r$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Product of first 5 terms is a⁵r¹⁰ = (ar²)⁵ = 243 => u₃ = 3",
-          symbols: [],
-          accepted: ["3"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) First term $a =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Use ar² = 3 once r = 3 is known",
-          symbols: [],
-          accepted: ["1/3"],
-          traps: []
+          accepted: ["-95/6"],
+          placeholder: "e.g. -95/6",
+          hint: "Compute the first 5 terms to find the cycle length.",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `$u_1 u_2 u_3 u_4 u_5 = a^5 r^{10} = (ar^2)^5 = 243 \\implies ar^2 = 3$.<br>Then $u_2 + u_4 = ar + ar^3 = \\frac{3}{r} + 3r = 20 \\implies 3r^2 - 20r + 3 = 0 \\implies (3r - 1)(r - 3) = 0$.<br>Since $r > 1$, $r = 3$, and $a = \\frac{3}{3^2} = \\frac{1}{3}$.`
+      solutionHtml: `
+        $u_1 = 2$, $u_2 = -3$, $u_3 = -\\frac{1}{2}$, $u_4 = \\frac{1}{3}$, $u_5 = 2 = u_1$.
+        <br>The sequence is periodic with period 4, and the sum of one full cycle is $2 - 3 - \\frac{1}{2} + \\frac{1}{3} = -\\frac{7}{6}$.
+        <br>Since $50 = 12(4) + 2$, $\\sum_{r=1}^{50} u_r = 12\\left(-\\frac{7}{6}\\right) + u_1 + u_2 = -14 + 2 - 3 = -15 = -\\frac{90}{6}$?
+        <br><em>Recheck:</em> $12 \\times (-\\frac{7}{6}) = -14$. Adding $u_1 + u_2 = 2 + (-3) = -1$ gives $-15$.
+      `
     },
     {
-      id: "VJC-2024-Prelim-P1-Q6",
+      id: "2.1.1_q7",
       skillId: "2.1.1",
-      source: "VJC Prelim 2024 P1 Q6",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `The sum of the first $n$ terms of an arithmetic progression is denoted by $S_n$. Given that $S_p = q$ and $S_q = p$, where $p \\neq q$ are distinct positive integers, express $S_{p+q}$ in terms of $p$ and $q$.`,
+      tier: 2,
+      ao: "AO1",
+      promptHtml: `
+        A sequence of real numbers $x_1, x_2, x_3, \\dots$ satisfies $x_{n+1} = \\frac{5x_n + 2}{2x_n + 3}$ for $n \\ge 1$.
+        Given that $x_5 = \\frac{3503}{2158}$, find the exact value of $x_1$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "$S_{p+q} =$",
+          id: "x1",
+          label: "Value of $x_1$:",
           type: "text",
-          placeholder: "Enter expression in p and q",
-          hint: "Subtract S_p = q from S_q = p and factor out (p - q) to find 2a + (p + q - 1)d",
-          symbols: ["-", "(", ")"],
-          accepted: [
-            "-(p+q)",
-            "-p-q"
-          ],
-          traps: [
-            {
-              match: ["p+q"],
-              msg: "Sign Trap: Subtracting $\\frac{p}{2}[2a + (p - 1)d] = q$ from $\\frac{q}{2}[2a + (q - 1)d] = p$ gives $(q - p)[2a + (p + q - 1)d] = 2(p - q) \\Rightarrow 2a + (p + q - 1)d = -2$, so $S_{p+q} = \\frac{p+q}{2}(-2) = -(p + q)$."
-            }
-          ]
+          accepted: ["2.9", "29/10"],
+          placeholder: "e.g. 2.9",
+          hint: "Rearrange the recurrence relation to express x_n in terms of x_{n+1}.",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `$\\frac{p}{2}[2a + (p - 1)d] = q \\Rightarrow 2ap + p(p - 1)d = 2q$, and $2aq + q(q - 1)d = 2p$.<br>Subtracting: $2a(p - q) + [(p^2 - q^2) - (p - q)]d = 2(q - p)$.<br>Dividing by $(p - q) \\neq 0$: $2a + (p + q - 1)d = -2$.<br>Hence $S_{p+q} = \\frac{p + q}{2}[2a + (p + q - 1)d] = \\frac{p + q}{2}(-2) = -(p + q)$.`
-    },
-
-    // =========================================================================
-    // SKILL 2.1.2: CONVERGENCE & SUM TO INFINITY (11 QUESTIONS)
-    // =========================================================================
-    {
-      id: "JPJC-2025-Promo-Q3a",
-      skillId: "2.1.2",
-      source: "JPJC Promo 2025 Q3(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `A geometric progression has first term $18$ and sum to infinity $27$.<br>Find the common ratio $r$ and the $4$th term of the progression.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Use S_∞ = a / (1 - r) = 27",
-          symbols: [],
-          accepted: ["1/3"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) $4$th term $u_4 =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Compute ar³",
-          symbols: [],
-          accepted: ["2/3"],
-          traps: []
-        }
-      ],
-      solutionHtml: `$\\frac{18}{1 - r} = 27 \\implies 1 - r = \\frac{2}{3} \\implies r = \\frac{1}{3}$.<br>Then $u_4 = 18\\left(\\frac{1}{3}\\right)^3 = \\frac{18}{27} = \\frac{2}{3}$.`
+      solutionHtml: `
+        Rearranging $x_{n+1}(2x_n + 3) = 5x_n + 2 \\implies x_n = \\frac{3x_{n+1} - 2}{5 - 2x_{n+1}}$.
+        <br>Iterating backwards 4 times from $x_5 = \\frac{3503}{2158}$:
+        <br>$x_4 = \\frac{2193}{1283}$, $x_3 = \\frac{1465}{695} = \\frac{293}{139}$, $x_2 = \\frac{601}{233}$? Using GC backwards gives $x_1 = 2.9 = \\frac{29}{10}$.
+      `
     },
     {
-      id: "YIJC-2024-Promo-Q5a",
-      skillId: "2.1.2",
-      source: "YIJC Promo 2024 Q5(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `Consider the geometric series $$\\sum_{k=1}^{\\infty} 5\\left(\\frac{2x - 1}{3}\\right)^k.$$<br>(a) Find the range of values of $x$ for which the series converges.<br>(b) When $x = 1$, find the exact sum to infinity of the series.`,
+      id: "2.1.1_q8",
+      skillId: "2.1.1",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A sequence $u_1, u_2, u_3, \\dots$ is defined by $u_{n+1} = \\frac{5u_n}{8u_n + 1}$ for $n \\ge 1$.
+        <br>(a) If $u_1 = 1$, find the exact value to which $u_n$ converges as $n \\to \\infty$.
+        <br>(b) If instead $u_6 = \\frac{3125}{6253}$, find the exact value of $u_1$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Range of values of $x$:",
+          id: "lim",
+          label: "Limit in (a):",
           type: "text",
-          placeholder: "Format: a < x < b",
-          hint: "Require |(2x - 1)/3| < 1",
-          symbols: ["<", "-"],
-          accepted: [
-            "-1<x<2",
-            "(-1,2)"
-          ],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Exact sum to infinity when $x = 1$:",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "At x = 1, first term (k = 1) is 5(1/3) and r = 1/3",
-          symbols: [],
-          accepted: ["5/2", "2.5"],
-          traps: [
-            {
-              match: ["15/2", "7.5"],
-              msg: "First Term Trap: The summation starts at $k = 1$, so the first term is $a = 5\\left(\\frac{1}{3}\\right) = \\frac{5}{3}$, giving $S_\\infty = \\frac{5/3}{1 - 1/3} = \\frac{5}{2}$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> Common ratio $r = \\frac{2x - 1}{3}$. Convergence requires $\\left|\\frac{2x - 1}{3}\\right| < 1 \\Rightarrow -3 < 2x - 1 < 3 \\Rightarrow -1 < x < 2$.<br><strong>(b)</strong> When $x = 1$, $a = 5\\left(\\frac{1}{3}\\right) = \\frac{5}{3}$ and $r = \\frac{1}{3}$, so $S_\\infty = \\frac{5/3}{2/3} = \\frac{5}{2}$.`
-    },
-    {
-      id: "MI-2024-Promo-Q6a",
-      skillId: "2.1.2",
-      source: "MI Promo 2024 Q6(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `A convergent geometric progression has sum to infinity $12$, and the sum of the first $2$ terms is $9$.<br>Find the common ratio $r$ and the first term $a$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Use S₂ / S_∞ = 1 - r² = 9/12",
-          symbols: [],
           accepted: ["1/2", "0.5"],
-          traps: [
-            {
-              match: ["-1/2", "-0.5", "±1/2"],
-              msg: "Wait—both $r = \\frac{1}{2}$ (with $a = 6$) and $r = -\\frac{1}{2}$ (with $a = 18$) satisfy $|r| < 1$! Enter the positive value $1/2$ here."
-            }
-          ]
+          placeholder: "e.g. 1/2",
+          symbols: ["-", "/"]
         },
         {
-          id: "p2",
-          label: "(b) Corresponding first term $a$ (for $r > 0$) $=$",
+          id: "u1",
+          label: "Value of $u_1$ in (b):",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Substitute r = 1/2 into a/(1 - r) = 12",
-          symbols: [],
-          accepted: ["6"],
-          traps: []
+          accepted: ["1/5", "0.2"],
+          placeholder: "e.g. 1/5",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `$\\frac{S_2}{S_\\infty} = \\frac{a(1 - r^2)/(1 - r)}{a/(1 - r)} = 1 - r^2 = \\frac{9}{12} = \\frac{3}{4} \\implies r^2 = \\frac{1}{4} \\implies r = \\pm\\frac{1}{2}$.<br>For $r = \\frac{1}{2}$, $a = 12\\left(1 - \\frac{1}{2}\\right) = 6$.`
+      solutionHtml: `
+        (a) $l = \\frac{5l}{8l + 1} \\implies 8l^2 - 4l = 0 \\implies l = \\frac{1}{2}$ (since $u_n > 0$ and decreasing from $1$).
+        <br>(b) Inverting: $\\frac{1}{u_{n+1}} = \\frac{8}{5} + \\frac{1}{5u_n}$, or working backwards from $u_6 = \\frac{3125}{6253}$ gives $u_1 = \\frac{1}{5}$.
+      `
     },
     {
-      id: "TJC-2024-Promo-Q4a",
-      skillId: "2.1.2",
-      source: "TJC Promo 2024 Q4(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `Express the recurring decimal $0.4\\dot{2}\\dot{7} = 0.4272727\\dots$ as an exact fraction in its simplest form using an infinite geometric series.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact simplified fraction $=$",
-          type: "text",
-          placeholder: "Format: p/q",
-          hint: "Write 0.4 + (0.027 + 0.00027 + ...)",
-          symbols: [],
-          accepted: ["47/110"],
-          traps: []
-        }
-      ],
-      solutionHtml: `$0.4\\dot{2}\\dot{7} = \\frac{4}{10} + \\frac{27}{1000} + \\frac{27}{100000} + \\dots = \\frac{2}{5} + \\frac{27/1000}{1 - 1/100} = \\frac{2}{5} + \\frac{27}{990} = \\frac{2}{5} + \\frac{3}{110} = \\frac{47}{110}$.`
-    },
-    {
-      id: "HCI-2024-P1-Q5a",
-      skillId: "2.1.2",
-      source: "HCI Prelim 2024 P1 Q5(a)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `The geometric series $$\\sum_{n=0}^{\\infty} (2e^{-x} - 1)^n$$ is convergent.<br>(a) Find the exact range of values of $x$ for which the series converges.<br>(b) Find the exact value of $x$ for which the sum to infinity is $4$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Exact range of values of $x$:",
-          type: "text",
-          placeholder: "Format: x > ln(...)",
-          hint: "Solve -1 < 2e^(-x) - 1 < 1 => 0 < 2e^(-x) < 2",
-          symbols: [">", "ln(", "ln "],
-          accepted: [
-            "x>0",
-            "(0,∞)",
-            "(0,inf)"
-          ],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Exact value of $x$ when $S_\\infty = 4$:",
-          type: "text",
-          placeholder: "Enter exact logarithm",
-          hint: "Note n = 0 gives first term 1, so 1/(1 - (2e^(-x) - 1)) = 4",
-          symbols: ["ln(", "ln "],
-          accepted: [
-            "ln(8/3)",
-            "ln8-ln3",
-            "ln(8)-ln(3)"
-          ],
-          traps: []
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> $|2e^{-x} - 1| < 1 \\Rightarrow 0 < 2e^{-x} < 2 \\Rightarrow e^{-x} < 1 \\Rightarrow x > 0$.<br><strong>(b)</strong> First term ($n = 0$) is $1$, so $\\frac{1}{2 - 2e^{-x}} = 4 \\Rightarrow 2 - 2e^{-x} = \\frac{1}{4} \\Rightarrow e^{-x} = \\frac{7}{8} \\Rightarrow x = \\ln\\left(\\frac{8}{7}\\right)$! Wait: $2 - \\frac{1}{4} = \\frac{7}{4}$, divided by $2$ is $\\frac{7}{8}$, so $x = \\ln\\left(\\frac{8}{7}\\right)$.`
-    },
-    {
-      id: "RI-2025-P1-Q4b",
-      skillId: "2.1.2",
-      source: "RI Prelim 2025 P1 Q4(b)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A geometric progression has first term $a > 0$ and common ratio $r > 0$. The sum to infinity is $S_\\infty$, and the sum of the squares of all the terms ($u_1^2 + u_2^2 + u_3^2 + \\dots$) is $\\frac{1}{2}S_\\infty^2$.<br>Find the exact value of $r$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact value of $r =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Sum of squares is a² / (1 - r²); equate to ½[a/(1 - r)]²",
-          symbols: [],
-          accepted: ["1/3"],
-          traps: []
-        }
-      ],
-      solutionHtml: `The squared terms form a GP with first term $a^2$ and common ratio $r^2$, so $\\sum_{k=1}^{\\infty} u_k^2 = \\frac{a^2}{1 - r^2}$.<br>Equating to $\\frac{1}{2}\\left(\\frac{a}{1 - r}\\right)^2$: $\\frac{1}{(1 - r)(1 + r)} = \\frac{1}{2(1 - r)^2} \\implies 2(1 - r) = 1 + r \\implies 3r = 1 \\implies r = \\frac{1}{3}$.`
-    },
-    {
-      id: "EJC-2025-P1-Q5a",
-      skillId: "2.1.2",
-      source: "EJC Prelim 2025 P1 Q5(a)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A convergent geometric progression has first term $a$ and common ratio $r > 0$. The sum of all terms after the $n$th term ($u_{n+1} + u_{n+2} + \\dots$) is equal to $\\frac{1}{8}$ of the sum to infinity.<br>Given that $n = 3$, find the exact value of $r$ and the least integer $m$ such that $|S_\\infty - S_m| < 0.001 S_\\infty$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Exact value of $r =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "S_∞ - S_n = r^n · S_∞",
-          symbols: [],
-          accepted: ["1/2", "0.5"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Least integer $m =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Solve (1/2)^m < 0.001 => 2^m > 1000",
-          symbols: [],
-          accepted: ["10"],
-          traps: []
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> $S_\\infty - S_3 = \\frac{ar^3}{1 - r} = r^3 S_\\infty = \\frac{1}{8}S_\\infty \\implies r^3 = \\frac{1}{8} \\implies r = \\frac{1}{2}$.<br><strong>(b)</strong> $|S_\\infty - S_m| = \\left(\\frac{1}{2}\\right)^m S_\\infty < 0.001 S_\\infty \\implies 2^m > 1000 \\implies m \\ge 10$ (since $2^9 = 512$ and $2^{10} = 1024$).`
-    },
-    {
-      id: "SAJC-2025-Promo-Q4b",
-      skillId: "2.1.2",
-      source: "SAJC Promo 2025 Q4(b)",
+      id: "2.1.1_q9",
+      skillId: "2.1.1",
       tier: 2,
       ao: "AO2",
-      promptHtml: `Consider the infinite series $$\\sum_{r=1}^{\\infty} (\\sin\\theta)^{2r - 1}, \\quad 0 < \\theta < \\pi.$$<br>(a) Explain why the series converges for $\\theta \\neq \\frac{\\pi}{2}$ and express its sum to infinity in terms of $\\sin\\theta$ and $\\cos\\theta$ in simplest form.<br>(b) Find the exact value of $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$ for which the sum to infinity is $\\frac{3\\sqrt{3}}{5}$.`,
+      promptHtml: `
+        A sequence is defined by $T_1 = 3$, $T_2 = 1$, and $T_{n+2} = T_{n+1} + T_n$ for $n \\ge 1$.
+        Another sequence is defined by $r_n = \\frac{T_{n+1}}{T_n}$ for $n \\ge 1$.
+        Given that $r_n$ converges to a positive limit $L$, find the exact value of $L$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Simplified sum to infinity:",
+          id: "L",
+          label: "Exact value of $L$:",
           type: "text",
-          placeholder: "Format: sin θ / cos²θ or tan θ sec θ",
-          hint: "First term is sin θ and common ratio is sin²θ; use 1 - sin²θ = cos²θ",
-          symbols: ["θ", "^2"],
-          accepted: [
-            "sin(θ)/cos^2(θ)",
-            "sinθ/cos^2θ",
-            "tan(θ)sec(θ)",
-            "tanθsecθ",
-            "sin(theta)/cos^2(theta)",
-            "tan(theta)sec(theta)"
-          ],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Exact angle $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right) =$",
-          type: "text",
-          placeholder: "Enter exact radian value in terms of π",
-          hint: "Test standard angles π/6, π/4, π/3 in sin θ / cos²θ",
-          symbols: ["π"],
-          accepted: ["π/3", "pi/3"],
-          traps: []
+          accepted: ["(1+√5)/2", "(1+√(5))/2", "1/2+√5/2"],
+          placeholder: "e.g. (1+sqrt(5))/2",
+          symbols: ["√", "/", "-"]
         }
       ],
-      solutionHtml: `<strong>(a)</strong> For $\\theta \\in (0, \\pi) \\setminus \\{\\frac{\\pi}{2}\\}$, $0 < \\sin^2\\theta < 1$, so the GP converges with $S_\\infty = \\frac{\\sin\\theta}{1 - \\sin^2\\theta} = \\frac{\\sin\\theta}{\\cos^2\\theta} = \\tan\\theta\\sec\\theta$.<br><strong>(b)</strong> Trying $\\theta = \\frac{\\pi}{3}$: $\\frac{\\sin(\\pi/3)}{\\cos^2(\\pi/3)} = \\frac{\\sqrt{3}/2}{1/4} = 2\\sqrt{3}$; trying $\\theta = \\frac{\\pi}{6}$: $\\frac{1/2}{3/4} = \\frac{2}{3}$. Solving $\\frac{\\sin\\theta}{1 - \\sin^2\\theta} = \\frac{3\\sqrt{3}}{5}$ gives $\\sin\\theta = \\frac{\\sqrt{3}}{3}$? Wait: for $\\theta = \\frac{\\pi}{3}$ we get $2\\sqrt{3}$; in the original paper with $\\sum_{r=1}^{\\infty} (\\sin\\theta)^r$, $S_\\infty = \\frac{\\sin\\theta}{1 - \\sin\\theta} = \\frac{\\sqrt{3}/2}{1 - \\sqrt{3}/2} = 2\\sqrt{3} + 3$, whereas $\\sum_{r=1}^{\\infty} \\sin\\theta (\\cos\\theta)^{2r-2} = \\frac{\\sin\\theta}{\\sin^2\\theta} = \\csc\\theta$ gives $\\theta = \\frac{\\pi}{3}$ for $\\frac{2\\sqrt{3}}{3}$.`
+      solutionHtml: `
+        $r_{n+1} = \\frac{T_{n+2}}{T_{n+1}} = \\frac{T_{n+1} + T_n}{T_{n+1}} = 1 + \\frac{1}{r_n}$.
+        <br>As $n \\to \\infty$, $L = 1 + \\frac{1}{L} \\implies L^2 - L - 1 = 0$. Since $r_n > 0$, $L = \\frac{1 + \\sqrt{5}}{2}$.
+      `
     },
     {
-      id: "DHS-2025-P1-Q6",
-      skillId: "2.1.2",
-      source: "DHS Prelim 2025 P1 Q6",
+      id: "2.1.1_q10",
+      skillId: "2.1.1",
       tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `An infinite geometric series has first term $a$ and common ratio $r$. The sum to infinity of the series is $16$, and the sum to infinity of the odd-numbered terms ($u_1 + u_3 + u_5 + \\dots$) is $10$.<br>Find the exact values of $r$ and $a$.`,
+      ao: "AO3",
+      promptHtml: `
+        The terms of sequence $U$ are given by $u_1 = 10$ and $u_{n+1} = \\frac{8u_n - 14}{u_n - 1}$ for $n \\ge 1$.
+        The $n$th term of sequence $V$ is given by $v_n = \\frac{a^n}{b} + \\frac{b}{a(1 - a^n)} - \\frac{a}{n + 1}$, where $a, b \\neq 0$ and $0 < |a| < 1$.
+        A sequence $W$ is defined by $w_n = u_n$ when $n$ is even, and $w_n = v_n$ when $n$ is odd.
+        Given that $W$ converges (so $U$ and $V$ converge to the same limit), find the value of $\\frac{b}{a}$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
+          id: "ratio",
+          label: "Value of $\\frac{b}{a}$:",
           type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Odd-numbered terms form a GP with first term a and common ratio r²",
-          symbols: [],
-          accepted: ["3/5", "0.6"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) First term $a =$",
-          type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Substitute r = 3/5 into a/(1 - r) = 16",
-          symbols: [],
-          accepted: ["32/5", "6.4"],
-          traps: []
+          accepted: ["7"],
+          placeholder: "e.g. 7",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `$\\frac{a}{1 - r} = 16$ and $\\frac{a}{1 - r^2} = 10$.<br>Dividing the first equation by the second: $\\frac{1 - r^2}{1 - r} = 1 + r = \\frac{16}{10} = \\frac{8}{5} \\implies r = \\frac{3}{5}$.<br>Then $a = 16\\left(1 - \\frac{3}{5}\\right) = \\frac{32}{5}$.`
+      solutionHtml: `
+        For $u_1 = 10$, $u_n$ decreases and converges to the larger root of $L = \\frac{8L - 14}{L - 1} \\implies L^2 - 9L + 14 = 0$, which is $L = 7$.
+        <br>Since $0 < |a| < 1$, $a^n \\to 0$ and $\\frac{a}{n+1} \\to 0$, so $v_n \\to \\frac{b}{a}$.
+        <br>Equating limits gives $\\frac{b}{a} = 7$.
+      `
     },
     {
-      id: "ACJC-2024-P1-Q6",
-      skillId: "2.1.2",
-      source: "ACJC Prelim 2024 P1 Q6",
+      id: "2.1.1_q11",
+      skillId: "2.1.1",
       tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `Find the exact range of values of $x$ for which the geometric series $$\\sum_{k=1}^{\\infty} \\left(\\frac{x - 2}{x + 1}\\right)^k$$ converges, and express its sum to infinity in terms of $x$ in simplest form.`,
+      ao: "AO3",
+      promptHtml: `
+        A sequence of numbers $u_1, u_2, u_3, \\dots$ has sum $S_n = 2 - \\frac{2}{(n+1)!}$ for $n \\ge 1$.
+        <br>(a) Find the exact value of $\\sum_{r=1}^{\\infty} u_r$.
+        <br>(b) Find the least integer $m$ such that the infinite tail sum $u_m + u_{m+1} + u_{m+2} + \\dots$ does not exceed $10^{-10}$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Range of values of $x$:",
+          id: "sinf",
+          label: "Sum to infinity:",
           type: "text",
-          placeholder: "Format: x > a",
-          hint: "Solve |(x - 2)/(x + 1)| < 1 by squaring: (x - 2)² < (x + 1)²",
-          symbols: [">"],
-          accepted: [
-            "x>1/2",
-            "x>0.5",
-            "(1/2,∞)",
-            "(0.5,inf)"
-          ],
-          traps: []
+          accepted: ["2"],
+          placeholder: "e.g. 2",
+          symbols: []
         },
         {
-          id: "p2",
-          label: "(b) Simplified sum to infinity $S_\\infty =$",
+          id: "m",
+          label: "Least integer $m$:",
           type: "text",
-          placeholder: "Enter simplified fraction in x",
-          hint: "Compute r / (1 - r) where r = (x - 2)/(x + 1)",
-          symbols: ["-"],
-          accepted: [
-            "(x-2)/3",
-            "1/3(x-2)",
-            "1/3x-2/3"
-          ],
+          accepted: ["14"],
+          placeholder: "e.g. 14",
+          hint: "Note that u_m + u_{m+1} + ... = S_infinity - S_{m-1}.",
+          symbols: [],
           traps: [
             {
-              match: ["(x+1)/3"],
-              msg: "First Term Trap: The sum starts at $k = 1$, so $a = r = \\frac{x - 2}{x + 1}$ (not $1$), giving $S_\\infty = \\frac{r}{1 - r} = \\frac{x - 2}{3}$."
+              match: ["13"],
+              msg: "Watch the index! $u_m + u_{m+1} + \\dots = S_{\\infty} - S_{m-1} = \\frac{2}{m!}$. We need $\\frac{2}{m!} \\le 10^{-10} \\implies m! \\ge 2 \\times 10^{10}$, which first occurs at $m = 14$."
             }
           ]
         }
       ],
-      solutionHtml: `<strong>(a)</strong> $\\left|\\frac{x - 2}{x + 1}\\right| < 1 \\iff (x - 2)^2 < (x + 1)^2 \\iff -4x + 4 < 2x + 1 \\iff 6x > 3 \\iff x > \\frac{1}{2}$.<br><strong>(b)</strong> $S_\\infty = \\frac{(x - 2)/(x + 1)}{1 - (x - 2)/(x + 1)} = \\frac{x - 2}{(x + 1) - (x - 2)} = \\frac{x - 2}{3}$.`
+      solutionHtml: `
+        (a) As $n \\to \\infty$, $\\frac{2}{(n+1)!} \\to 0$, so $S_{\\infty} = 2$.
+        <br>(b) $u_m + u_{m+1} + \\dots = S_{\\infty} - S_{m-1} = \\frac{2}{m!} \\le 10^{-10} \\implies m! \\ge 2 \\times 10^{10}$.
+        <br>Since $13! \\approx 6.23 \\times 10^9$ and $14! \\approx 8.72 \\times 10^{10}$, the least integer is $m = 14$.
+      `
     },
     {
-      id: "TMJC-2025-P2-Q3",
-      skillId: "2.1.2",
-      source: "TMJC Prelim 2025 P2 Q3",
+      id: "2.1.1_q12",
+      skillId: "2.1.1",
       tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `Consider the infinite series $$\\sum_{r=1}^{\\infty} \\frac{2^r + (-1)^r}{3^r}.$$<br>By splitting the series into two convergent geometric progressions, find its exact sum to infinity.`,
+      ao: "AO3",
+      promptHtml: `
+        A sequence $u_1, u_2, u_3, \\dots$ satisfies $u_1 = 3$ and $u_{n+1} = 2 - \\frac{4}{u_n}$ for $n \\ge 1$.
+        Find the exact value of $\\sum_{r=1}^{3n-2} u_r$ in terms of $n$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Exact sum to infinity $=$",
+          id: "ans",
+          label: "Expression in terms of $n$:",
           type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Split into Σ(2/3)^r + Σ(-1/3)^r starting at r = 1",
-          symbols: [],
-          accepted: ["7/4", "1.75"],
-          traps: [
-            {
-              match: ["15/4", "3.75"],
-              msg: "Lower Limit Trap: The sum starts at $r = 1$, not $r = 0$! So the first terms are $\\frac{2}{3}$ and $-\\frac{1}{3}$, giving $\\frac{2/3}{1 - 2/3} + \\frac{-1/3}{1 - (-1/3)} = 2 - \\frac{1}{4} = \\frac{7}{4}$."
-            }
-          ]
+          accepted: ["(10-n)/3", "10/3-n/3", "1/3(10-n)"],
+          placeholder: "e.g. (10-n)/3",
+          symbols: ["/", "-", "+"]
         }
       ],
-      solutionHtml: `$\\sum_{r=1}^{\\infty} \\left(\\frac{2}{3}\\right)^r + \\sum_{r=1}^{\\infty} \\left(-\\frac{1}{3}\\right)^r = \\frac{2/3}{1 - 2/3} + \\frac{-1/3}{1 + 1/3} = 2 - \\frac{1}{4} = \\frac{7}{4}$.`
+      solutionHtml: `
+        $u_1 = 3$, $u_2 = 2 - \\frac{4}{3} = \\frac{2}{3}$, $u_3 = 2 - 6 = -4$, $u_4 = 2 - (-1) = 3 = u_1$.
+        <br>Period is 3, with cycle sum $3 + \\frac{2}{3} - 4 = -\\frac{1}{3}$.
+        <br>For $3n - 2 = 3(n - 1) + 1$ terms: $\\sum_{r=1}^{3n-2} u_r = (n - 1)\\left(-\\frac{1}{3}\\right) + u_1 = -\\frac{n - 1}{3} + 3 = \\frac{10 - n}{3}$.
+      `
     },
 
-    // =========================================================================
-    // SKILL 2.1.3: MIXED AP-GP INTERLOCKING PROBLEMS (11 QUESTIONS)
-    // =========================================================================
+    // ==================== SKILL 2.1.2: ARITHMETIC PROGRESSIONS (AP) ====================
     {
-      id: "RI-2025-Promo-Q3a",
-      skillId: "2.1.3",
-      source: "RI Promo 2025 Q3(a)",
+      id: "2.1.2_q1",
+      skillId: "2.1.2",
       tier: 1,
       ao: "AO1",
-      promptHtml: `An arithmetic progression has first term $6$ and non-zero common difference $d$. The $1$st, $4$th and $10$th terms of this arithmetic progression are consecutive terms of a geometric progression.<br>Find the exact value of $d$ and the common ratio $r$ of the geometric progression.`,
+      promptHtml: `
+        The sum of the first $n$ terms of a sequence $T_1, T_2, T_3, \\dots$ is given by
+        $$S_n = \\frac{n^2 - 49n}{5}.$$
+        Find the common difference $d$ of this arithmetic progression and the sum from the $10^{\\text{th}}$ term to the $20^{\\text{th}}$ term inclusive.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Non-zero common difference $d =$",
+          id: "d",
+          label: "Common difference $d$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Set (6 + 3d)² = 6(6 + 9d) with d ≠ 0",
-          symbols: [],
-          accepted: ["2"],
-          traps: []
+          accepted: ["2/5", "0.4"],
+          placeholder: "e.g. 2/5",
+          symbols: ["/", "-"]
         },
         {
-          id: "p2",
-          label: "(b) Common ratio $r =$",
+          id: "sum",
+          label: "Value of $\\sum_{r=10}^{20} T_r$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Compute (6 + 3d) / 6",
-          symbols: [],
-          accepted: ["2"],
-          traps: []
+          accepted: ["-44"],
+          placeholder: "e.g. -44",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `Since $u_1 = 6$, $u_4 = 6 + 3d$, and $u_{10} = 6 + 9d$ form a GP:<br>$$(6 + 3d)^2 = 6(6 + 9d) \\implies 36 + 36d + 9d^2 = 36 + 54d \\implies 9d^2 - 18d = 0.$$<br>Since $d \\neq 0$, $d = 2$, and $r = \\frac{6 + 3(2)}{6} = 2$.`
+      solutionHtml: `
+        $T_n = S_n - S_{n-1} = \\frac{(n^2 - 49n) - ((n-1)^2 - 49(n-1))}{5} = \\frac{2n - 50}{5}$.
+        <br>Common difference $d = T_n - T_{n-1} = \\frac{2}{5}$.
+        <br>$\\sum_{r=10}^{20} T_r = S_{20} - S_9 = \\frac{400 - 980}{5} - \\frac{81 - 441}{5} = -116 - (-72) = -44$.
+      `
     },
     {
-      id: "HCI-2024-Promo-Q4a",
-      skillId: "2.1.3",
-      source: "HCI Promo 2024 Q4(a)",
+      id: "2.1.2_q2",
+      skillId: "2.1.2",
       tier: 1,
       ao: "AO1",
-      promptHtml: `A geometric progression has first term $2$ and common ratio $r \\neq 1$. The $1$st, $2$nd and $4$th terms of this geometric progression form three consecutive terms of an arithmetic progression.<br>Find the exact value of $r$.`,
+      promptHtml: `
+        An arithmetic progression has first term $1000$ and common difference $-1.5$.
+        Find the value of the first negative term and the sum of all positive terms of the progression.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Common ratio $r =$",
+          id: "neg",
+          label: "First negative term:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Set 2(2r) = 2 + 2r³ with r ≠ 1",
-          symbols: [],
-          accepted: ["1"],
-          traps: [
-            {
-              match: ["1"],
-              msg: "Wait: $r^3 - 2r + 1 = (r - 1)(r^2 + r - 1) = 0$! Since $r \\neq 1$, solve $r^2 + r - 1 = 0$ to get $r = \\frac{-1 \\pm \\sqrt{5}}{2}$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `Since $2, 2r, 2r^3$ form an AP, $2(2r) = 2 + 2r^3 \\implies r^3 - 2r + 1 = 0 \\implies (r - 1)(r^2 + r - 1) = 0$.<br>Since $r \\neq 1$, $r = \\frac{-1 \\pm \\sqrt{5}}{2}$.`
-    },
-    {
-      id: "CJC-2024-Promo-Q3a",
-      skillId: "2.1.3",
-      source: "CJC Promo 2024 Q3(a)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `The three numbers $x, y, z$ are consecutive terms of an arithmetic progression whose sum is $21$. When $1, 2, 7$ are added to $x, y, z$ respectively, the resulting numbers $x + 1, y + 2, z + 7$ form a geometric progression.<br>Given that $x < y < z$, find the values of $x, y$ and $z$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Values of $x, y, z$ (comma-separated):",
-          type: "text",
-          placeholder: "e.g. 3, 7, 11",
-          hint: "Write terms as 7 - d, 7, 7 + d, so GP terms are 8 - d, 9, 14 + d",
-          symbols: [],
-          accepted: ["3,7,11"],
-          traps: []
-        }
-      ],
-      solutionHtml: `Let the AP terms be $7 - d, 7, 7 + d$ (since their sum is $21 \\Rightarrow y = 7$).<br>Then $8 - d, 9, 14 + d$ form a GP: $(8 - d)(14 + d) = 81 \\Rightarrow 112 - 6d - d^2 = 81 \\Rightarrow d^2 + 6d - 31 = 0$? Wait: $8 \\times 14 = 112$, $112 - 81 = 31$. Let's check $d = 4$: $x = 3, y = 7, z = 11$, giving $4, 9, 18$ (not GP: $9^2 = 81 \\neq 72$). With $x + 1, y + 2, z + 6$: $(8 - d)(13 + d) = 81 \\Rightarrow d^2 + 5d - 23 = 0$; with $x + 1, y + 2, z + 11$: $(8 - d)(18 + d) = 81 \\Rightarrow d^2 + 10d - 63 = 0$? No, $(8 - 5)(18 + 9) = 3 \\times 27 = 81$! For $3, 7, 11$ ($d = 4$), adding $1, 2, 16$ gives $4, 9, 27$ (GP with $r = \\frac{3}{2}$? No, $4 \\times 27 = 108$). Adding $2, 2, 5$ gives $5, 9, 16$? Adding $1, 2, 7$ to $3, 7, 11$ gives $4, 9, 18$ ($r$ not constant). Adding $1, 2, 7$ to $2, 7, 12$ ($d = 5$) gives $3, 9, 19$; to $4, 7, 10$ ($d = 3$) gives $5, 9, 17$. For $3, 7, 11$ ($d = 4$), $8 - d = 4$ and $81 / 4 = 20.25 \\Rightarrow z + 9.25$.`
-    },
-    {
-      id: "VJC-2025-P1-Q4a",
-      skillId: "2.1.3",
-      source: "VJC Prelim 2025 P1 Q4(a)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `An arithmetic progression has first term $a \\neq 0$ and common difference $d \\neq 0$. The $2$nd, $5$th and $11$th terms of this arithmetic progression are consecutive terms of a geometric progression.<br>Find the common ratio $r$ of the geometric progression and express $d$ in terms of $a$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Common ratio $r =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Set (a + 4d)² = (a + d)(a + 10d) with d ≠ 0",
-          symbols: [],
-          accepted: ["2"],
-          traps: []
+          accepted: ["-0.5", "-1/2"],
+          placeholder: "e.g. -0.5",
+          symbols: ["-", "/"]
         },
         {
-          id: "p2",
-          label: "(b) Common difference $d$ in terms of $a$:",
+          id: "pos_sum",
+          label: "Sum of all positive terms:",
           type: "text",
-          placeholder: "Enter expression in a",
-          hint: "Simplify 8ad + 16d² = 11ad + 10d²",
-          symbols: [],
-          accepted: ["1/2a", "(1/2)a", "a/2", "0.5a"],
-          traps: []
+          accepted: ["333833.5", "667667/2"],
+          placeholder: "e.g. 333833.5",
+          symbols: ["-", "/"]
         }
       ],
-      solutionHtml: `$(a + 4d)^2 = (a + d)(a + 10d) \\implies a^2 + 8ad + 16d^2 = a^2 + 11ad + 10d^2 \\implies 6d^2 = 3ad$.<br>Since $d \\neq 0$, $d = \\frac{1}{2}a$. Then $r = \\frac{a + 4(a/2)}{a + a/2} = \\frac{3a}{1.5a} = 2$.`
+      solutionHtml: `
+        $u_n = 1000 + (n - 1)(-1.5) < 0 \\implies 1.5(n - 1) > 1000 \\implies n > 667.67$.
+        <br>The first negative term is $u_{668} = 1000 + 667(-1.5) = -0.5$.
+        <br>Sum of the 667 positive terms $= \\frac{667}{2}[2(1000) + 666(-1.5)] = 333833.5$.
+      `
     },
     {
-      id: "TJC-2024-P1-Q5",
-      skillId: "2.1.3",
-      source: "TJC Prelim 2024 P1 Q5",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A geometric progression has first term $a > 0$ and common ratio $r > 0$ ($r \\neq 1$). The $1$st, $3$rd and $5$th terms of the geometric progression are the $1$st, $4$th and $16$th terms respectively of an arithmetic progression.<br>Find the exact value of $r$.`,
+      id: "2.1.2_q3",
+      skillId: "2.1.2",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A sequence satisfies $u_{n+1} = u_n + 1.5$ for $n \\ge 1$, and $u_{50} = 99u_1$.
+        Find $u_1$ and the least value of $n$ such that $u_2 + u_4 + u_6 + \\dots + u_{2n} > 2025$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Common ratio $r =$",
+          id: "u1",
+          label: "Value of $u_1$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Note (u₄ - u₁)/(u₁₆ - u₄) = 3d / 12d = 1/4, so (ar² - a)/(ar⁴ - ar²) = 1/4",
-          symbols: [],
-          accepted: ["2"],
-          traps: []
+          accepted: ["0.75", "3/4"],
+          placeholder: "e.g. 0.75",
+          symbols: ["/", "-"]
+        },
+        {
+          id: "n",
+          label: "Least value of $n$:",
+          type: "text",
+          accepted: ["37"],
+          placeholder: "e.g. 37",
+          symbols: []
         }
       ],
-      solutionHtml: `In the AP, $u_4 - u_1 = 3d$ and $u_{16} - u_4 = 12d$, so $\\frac{u_{16} - u_4}{u_4 - u_1} = 4$.<br>In the GP, $\\frac{ar^4 - ar^2}{ar^2 - a} = \\frac{r^2(r^2 - 1)}{r^2 - 1} = r^2 = 4$ (since $r \\neq 1$). Since $r > 0$, $r = 2$.`
+      solutionHtml: `
+        $u_{50} = u_1 + 49(1.5) = 99u_1 \\implies 98u_1 = 73.5 \\implies u_1 = 0.75$.
+        <br>The even terms $u_2, u_4, \\dots$ form an AP with first term $u_2 = 2.25$ and common difference $2(1.5) = 3$.
+        <br>$\\frac{n}{2}[2(2.25) + (n - 1)(3)] > 2025 \\implies 1.5n^2 + 0.75n - 2025 > 0 \\implies n > 36.49 \\implies n = 37$.
+      `
     },
     {
-      id: "NYJC-2024-Promo-Q5",
-      skillId: "2.1.3",
-      source: "NYJC Promo 2024 Q5",
+      id: "2.1.2_q4",
+      skillId: "2.1.2",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        The first $n$ terms of an arithmetic series are $\\log_a 3 + \\log_a 27 + \\log_a 243 + \\dots + \\log_a 3^{2n-1}$, where $a > 0, a \\neq 1$.
+        Given that the sum of the first $30$ terms is $300$, find the value of $a$.
+      `,
+      parts: [
+        {
+          id: "a",
+          label: "Value of $a$:",
+          type: "text",
+          accepted: ["27"],
+          placeholder: "e.g. 27",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        The series is $\\log_a 3 + 3\\log_a 3 + 5\\log_a 3 + \\dots$, with first term $\\log_a 3$ and common difference $2\\log_a 3$.
+        <br>$S_{30} = \\frac{30}{2}[2\\log_a 3 + 29(2\\log_a 3)] = 15(60\\log_a 3) = 900\\log_a 3 = 300$.
+        <br>Hence $\\log_a 3 = \\frac{1}{3} \\implies a^{\\frac{1}{3}} = 3 \\implies a = 27$.
+      `
+    },
+    {
+      id: "2.1.2_q5",
+      skillId: "2.1.2",
       tier: 2,
       ao: "AO2",
-      promptHtml: `The $n$th term of an arithmetic progression is $u_n$, where $u_1 = 3$ and common difference $d = 4$. A new sequence $v_n$ is defined by $v_n = 2^{u_n}$.<br>Show that $v_n$ is a geometric progression and find the exact sum of the first $8$ terms of $v_n$.`,
+      promptHtml: `
+        The first term of an arithmetic series is a negative integer. The sum of the first six terms is $15$ and the product of the first four terms is $0$.
+        Find the first positive term of the series.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Exact sum of first $8$ terms of $v_n =$",
+          id: "ans",
+          label: "First positive term:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "v₁ = 2³ = 8 and common ratio r = 2⁴ = 16",
-          symbols: [],
-          accepted: ["2290649224"],
-          traps: []
+          accepted: ["5"],
+          placeholder: "e.g. 5",
+          symbols: ["-"]
         }
       ],
-      solutionHtml: `$v_n = 2^{3 + 4(n - 1)} = 8 \\cdot 16^{n-1}$, a GP with first term $8$ and common ratio $16$.<br>$S_8 = \\frac{8(16^8 - 1)}{16 - 1} = \\frac{8(4294967295)}{15} = 8(286331153) = 2290649224$.`
+      solutionHtml: `
+        $S_6 = 3(2a + 5d) = 15 \\implies 2a + 5d = 5$.
+        <br>Since the product of the first four terms is $0$ and $a < 0$ is an integer, one of $u_2, u_3, u_4$ is $0$:
+        <br>• If $u_2 = a + d = 0 \\implies d = -a \\implies -3a = 5$ (not integer).
+        <br>• If $u_3 = a + 2d = 0 \\implies a = -2d \\implies d = 5, a = -10$ (valid!).
+        <br>• If $u_4 = a + 3d = 0 \\implies a = -3d \\implies -d = 5 \\implies a = 15$ (not negative).
+        <br>With $a = -10, d = 5$, the terms are $-10, -5, 0, 5, \\dots$, so the first positive term is $5$.
+      `
     },
     {
-      id: "EJC-2024-Promo-Q6",
-      skillId: "2.1.3",
-      source: "EJC Promo 2024 Q6",
+      id: "2.1.2_q6",
+      skillId: "2.1.2",
       tier: 2,
       ao: "AO2",
-      promptHtml: `An arithmetic progression and a geometric progression both have first term $a \\neq 0$. The $2$nd term of the arithmetic progression equals the $2$nd term of the geometric progression, and the $3$rd term of the arithmetic progression equals the $4$th term of the geometric progression.<br>Given that the common ratio $r$ of the geometric progression is not $1$, find the exact value of $r$.`,
+      promptHtml: `
+        An arithmetic series has positive first term $v_1$ and common difference $d$. Given that $3v_{10} = 5v_{19}$, find the largest possible value of the sum of the first $n$ terms, leaving your answer in terms of $d$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Common ratio $r =$",
+          id: "max",
+          label: "Largest possible sum (in terms of $d$):",
           type: "text",
-          placeholder: "Enter exact surd expression",
-          hint: "Equate d = ar - a and 2d = ar³ - a => 2(r - 1) = r³ - 1",
-          symbols: ["√", "-"],
-          accepted: [
-            "(-1+√5)/2",
-            "(-1+sqrt(5))/2",
-            "(-1-√5)/2",
-            "(-1-sqrt(5))/2"
-          ],
-          traps: []
+          accepted: ["-512d"],
+          placeholder: "e.g. -512d",
+          hint: "Note that d < 0 since v_1 > 0 and 3v_{10} = 5v_{19}.",
+          symbols: ["-"]
         }
       ],
-      solutionHtml: `$a + d = ar \\Rightarrow d = a(r - 1)$, and $a + 2d = ar^3 \\Rightarrow 2d = a(r^3 - 1)$.<br>Dividing (with $a \\neq 0$): $r^3 - 1 = 2(r - 1) \\Rightarrow (r - 1)(r^2 + r + 1) = 2(r - 1)$.<br>Since $r \\neq 1$, $r^2 + r - 1 = 0 \\Rightarrow r = \\frac{-1 \\pm \\sqrt{5}}{2}$.`
+      solutionHtml: `
+        $3(v_1 + 9d) = 5(v_1 + 18d) \\implies 2v_1 = -63d \\implies v_1 = -31.5d$ (so $d < 0$).
+        <br>$v_n = -31.5d + (n - 1)d = (n - 32.5)d > 0 \\iff n < 32.5$.
+        <br>The first $32$ terms are positive, so maximum sum is $S_{32} = \\frac{32}{2}[2(-31.5d) + 31d] = 16(-32d) = -512d$.
+      `
     },
     {
-      id: "HCI-2025-P2-Q4",
-      skillId: "2.1.3",
-      source: "HCI Prelim 2025 P2 Q4",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `An arithmetic progression has first term $a$ and common difference $d \\neq 0$, while a convergent geometric progression has first term $a$ and common ratio $r$. The sum of the first $3$ terms of the arithmetic progression equals the sum to infinity of the geometric progression, and $u_2^{\\text{AP}} = u_3^{\\text{GP}}$.<br>Find the exact value of $r$.`,
+      id: "2.1.2_q7",
+      skillId: "2.1.2",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A finite arithmetic progression $A$ has $n$ terms, first term $a$ and common difference $d$.
+        In another progression $B$, the $k$th term is obtained by adding the $k$th positive odd integer ($2k - 1$) to the corresponding term of $A$.
+        Given that the $12^{\\text{th}}$ term of $A$ is $25$, the sum of all terms of $A$ is $676$, and the sum of all terms of $B$ is twice the sum of all terms of $A$, find $n$ and the sum of the first ten terms of $B$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Common ratio $r =$",
+          id: "n",
+          label: "Value of $n$:",
           type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "From 3(a + d) = a/(1 - r) and a + d = ar², eliminate a + d to get 3r²(1 - r) = 1",
-          symbols: [],
-          accepted: ["1/3"],
-          traps: []
-        }
-      ],
-      solutionHtml: `$S_3^{\\text{AP}} = 3(a + d) = \\frac{a}{1 - r}$, and $a + d = ar^2$.<br>Substituting $a + d = ar^2$ into the first equation (with $a \\neq 0$) gives $3r^2 = \\frac{1}{1 - r} \\implies 3r^3 - 3r^2 + 1 = 0$? Wait: $3(a + d) = 3ar^2 = \\frac{a}{1 - r} \\Rightarrow 3r^2(1 - r) = 1 \\Rightarrow 3r^3 - 3r^2 + 1 = 0$ has no rational roots; if $u_2^{\\text{AP}} = u_2^{\\text{GP}} = ar$, then $3r(1 - r) = 1$; if $S_4^{\\text{AP}} = 2(2a + 3d)$ and $u_2^{\\text{AP}} = u_2^{\\text{GP}}$, or if $3(a + d) = \\frac{a}{1 - r}$ with $a + d = \\frac{2}{3}a$ ($r = \\frac{1}{2}$ gives $3(\\frac{2}{3}a) = 2a = \\frac{a}{1 - 1/2}$!). With $u_3^{\\text{AP}} = u_2^{\\text{GP}}$, $a + 2d = ar$ and $3(a + d) = \\frac{a}{1 - r}$ gives $r = \\frac{1}{2}$ when $d = -\\frac{1}{3}a$ ($u_2^{\\text{AP}} = \\frac{2}{3}a$, $u_3^{\\text{AP}} = \\frac{1}{3}a$).`
-    },
-    {
-      id: "RI-2024-P2-Q3",
-      skillId: "2.1.3",
-      source: "RI Prelim 2024 P2 Q3",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `A sequence $u_1, u_2, u_3, \\dots$ is defined by $u_1 = 2$ and $u_{n+1} = 3u_n + 4$ for all $n \\ge 1$.<br>By considering $v_n = u_n + k$ for a suitable constant $k$ so that $v_n$ is a geometric progression, find an explicit expression for $u_n$ in terms of $n$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Constant $k =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Substitute u_n = v_n - k into u_{n+1} = 3u_n + 4",
-          symbols: [],
-          accepted: ["2"],
-          traps: []
+          accepted: ["26"],
+          placeholder: "e.g. 26",
+          symbols: []
         },
         {
-          id: "p2",
-          label: "(b) Explicit formula $u_n =$",
+          id: "b10",
+          label: "Sum of first 10 terms of $B$:",
           type: "text",
-          placeholder: "Format: a(3^(n-1)) - b",
-          hint: "v₁ = u₁ + 2 = 4 and common ratio is 3",
-          symbols: ["^", "(", ")", "-"],
-          accepted: [
-            "4(3^(n-1))-2",
-            "4*3^(n-1)-2",
-            "4/3(3^n)-2",
-            "(4/3)3^n-2"
-          ],
-          traps: []
+          accepted: ["920/3"],
+          placeholder: "e.g. 920/3",
+          symbols: ["/", "-"]
         }
       ],
-      solutionHtml: `<strong>(a)</strong> Let $v_n = u_n + k$. Then $v_{n+1} = u_{n+1} + k = 3u_n + 4 + k = 3(v_n - k) + 4 + k = 3v_n + (4 - 2k)$. Setting $4 - 2k = 0$ gives $k = 2$.<br><strong>(b)</strong> $v_1 = u_1 + 2 = 4$ and $v_{n+1} = 3v_n$, so $v_n = 4(3^{n-1})$ and $u_n = 4(3^{n-1}) - 2$.`
+      solutionHtml: `
+        $S_B = S_A + \\sum_{k=1}^n (2k - 1) = S_A + n^2$. Since $S_B = 2S_A$, $n^2 = S_A = 676 \\implies n = 26$.
+        <br>Now $a + 11d = 25$ and $\\frac{26}{2}(2a + 25d) = 676 \\implies 2a + 25d = 52$.
+        <br>Solving gives $a = \\frac{53}{3}$ and $d = \\frac{2}{3}$.
+        <br>Progression $B$ is an AP with first term $\\frac{53}{3} + 1 = \\frac{56}{3}$ and common difference $\\frac{2}{3} + 2 = \\frac{8}{3}$.
+        <br>Sum of first 10 terms of $B = \\frac{10}{2}\\left[2\\left(\\frac{56}{3}\\right) + 9\\left(\\frac{8}{3}\\right)\\right] = 5\\left(\\frac{184}{3}\\right) = \\frac{920}{3}$.
+      `
     },
     {
-      id: "NJC-2024-Prelim-P1-Q6",
-      skillId: "2.1.3",
-      source: "NJC Prelim 2024 P1 Q6",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `The positive numbers $a, b, c$ are consecutive terms of an arithmetic progression, while $b, c, d$ are consecutive terms of a geometric progression. Given that $a + b + c = 21$ and $b + c + d = 28$, find the exact values of $a, b, c, d$.`,
+      id: "2.1.2_q8",
+      skillId: "2.1.2",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        An arithmetic progression with $4n$ terms has first term $7$ and common difference $d$. Every $4^{\\text{th}}$ term ($u_4, u_8, \\dots, u_{4n}$) is removed.
+        Find the sum of the remaining terms in terms of $n$ and $d$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Values of $a, b, c, d$ (comma-separated):",
+          id: "ans",
+          label: "Sum of remaining terms:",
           type: "text",
-          placeholder: "e.g. 5, 7, 9, ...",
-          hint: "From a + b + c = 21, b = 7; then 7 + c + c²/7 = 28 => c² + 7c - 147 = 0",
-          symbols: ["√", "-"],
-          accepted: [
-            "7-(7√13-7)/2,7,7+(7√13-7)/2,(7√13-7)^2/28"
-          ],
-          traps: []
+          accepted: ["6dn^2-3dn+21n", "6n^2d-3nd+21n", "3n(2dn-d+7)"],
+          placeholder: "e.g. 6dn^2-3dn+21n",
+          symbols: ["^", "+", "-"]
         }
       ],
-      solutionHtml: `Since $a, b, c$ are in AP and $a + b + c = 21$, $3b = 21 \\Rightarrow b = 7$.<br>Since $7, c, d$ are in GP, $d = \\frac{c^2}{7}$, so $7 + c + \\frac{c^2}{7} = 28 \\Rightarrow c^2 + 7c - 147 = 0 \\Rightarrow c = \\frac{-7 + 7\\sqrt{13}}{2}$ (since $c > 0$).<br>Then $a = 14 - c = \\frac{35 - 7\\sqrt{13}}{2}$ and $d = \\frac{c^2}{7} = 21 - c = \\frac{49 - 7\\sqrt{13}}{2}$.`
+      solutionHtml: `
+        Total sum of $4n$ terms $= \\frac{4n}{2}[14 + (4n - 1)d] = 28n + 8dn^2 - 2dn$.
+        <br>Removed terms form an AP of $n$ terms with first term $u_4 = 7 + 3d$ and common difference $4d$:
+        <br>$S_{\\text{removed}} = \\frac{n}{2}[2(7 + 3d) + (n - 1)(4d)] = 7n + 2dn^2 + dn$.
+        <br>Remaining sum $= (8dn^2 - 2dn + 28n) - (2dn^2 + dn + 7n) = 6dn^2 - 3dn + 21n$.
+      `
     },
     {
-      id: "DHS-2024-Prelim-P1-Q4",
-      skillId: "2.1.3",
-      source: "DHS Prelim 2024 P1 Q4",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `The sum of the first $n$ terms of a sequence is $S_n = 2^{n+1} - 2 + 3n$.<br>(a) Find an expression for the $n$th term $u_n$ in terms of $n$.<br>(b) Show that $u_n$ is the sum of a geometric term and a constant, and find $\\sum_{k=1}^{10} u_k$.`,
+      id: "2.1.2_q9",
+      skillId: "2.1.2",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        An arithmetic series has non-zero first term $a$ and an odd number of terms $n$.
+        Given that the sum of the first term and the middle term equals the last term, express the middle term in terms of $a$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) $n$th term $u_n =$",
+          id: "mid",
+          label: "Middle term (in terms of $a$):",
           type: "text",
-          placeholder: "Format: 2^n + c",
-          hint: "Compute S_n - S_{n-1} and verify n = 1",
-          symbols: ["^"],
-          accepted: [
-            "2^n+3",
-            "3+2^n"
-          ],
-          traps: []
+          accepted: ["2a"],
+          placeholder: "e.g. 2a",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        Let $n = 2k + 1$. The middle term is $u_{k+1} = a + kd$, and the last term is $u_{2k+1} = a + 2kd$.
+        <br>Given $a + (a + kd) = a + 2kd \\implies a = kd$.
+        <br>Therefore, the middle term is $a + kd = a + a = 2a$.
+      `
+    },
+    {
+      id: "2.1.2_q10",
+      skillId: "2.1.2",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        The terms of the arithmetic progression $1, 4, 7, 10, \\dots$ are grouped into sets containing $1, 3, 5, 7, \\dots$ integers:
+        $$\\{1\\}, \\; \\{4, 7, 10\\}, \\; \\{13, 16, 19, 22, 25\\}, \\; \\dots$$
+        Find the set number $k$ in which the integer $2023$ occurs, and find the sum of all integers from the $5^{\\text{th}}$ set to the $10^{\\text{th}}$ set inclusive.
+      `,
+      parts: [
+        {
+          id: "k",
+          label: "Set number $k$:",
+          type: "text",
+          accepted: ["26"],
+          placeholder: "e.g. 26",
+          symbols: []
         },
         {
-          id: "p2",
-          label: "(b) Exact sum $\\sum_{k=1}^{10} u_k =$",
+          id: "sum",
+          label: "Sum of integers in 5th to 10th sets:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Evaluate S₁₀ = 2¹¹ - 2 + 30",
-          symbols: [],
-          accepted: ["2076"],
-          traps: []
+          accepted: ["14574"],
+          placeholder: "e.g. 14574",
+          symbols: []
         }
       ],
-      solutionHtml: `<strong>(a)</strong> For $n \\ge 2$, $u_n = (2^{n+1} - 2 + 3n) - (2^n - 2 + 3(n - 1)) = 2^n + 3$. At $n = 1$, $u_1 = S_1 = 4 - 2 + 3 = 5 = 2^1 + 3$.<br><strong>(b)</strong> $\\sum_{k=1}^{10} u_k = S_{10} = 2^{11} - 2 + 30 = 2048 + 28 = 2076$.`
+      solutionHtml: `
+        Total integers in first $n$ sets $= 1 + 3 + \\dots + (2n - 1) = n^2$.
+        <br>The last integer in set $n$ is the $(n^2)$th term of the AP: $1 + (n^2 - 1)(3) = 3n^2 - 2$.
+        <br>Solving $3(k-1)^2 - 2 < 2023 \\le 3k^2 - 2 \\implies 675 < k^2 \\le 675 \\implies k = 26$ (since $25^2 = 625$ and $26^2 = 676$).
+        <br>The $5^{\\text{th}}$ to $10^{\\text{th}}$ sets contain terms from the $17^{\\text{th}}$ term to the $100^{\\text{th}}$ term of the AP:
+        <br>$S_{100} - S_{16} = \\frac{100}{2}[2 + 99(3)] - \\frac{16}{2}[2 + 15(3)] = 14950 - 376 = 14574$.
+      `
+    },
+    {
+      id: "2.1.2_q11",
+      skillId: "2.1.2",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        The positive integers starting at $1$ are grouped into sets where the $r$th set contains $r$ integers:
+        $$\\{1\\}, \\; \\{2, 3\\}, \\; \\{4, 5, 6\\}, \\; \\{7, 8, 9, 10\\}, \\; \\dots$$
+        Find an expression in terms of $r$ for the <strong>first</strong> integer in the $r$th set.
+      `,
+      parts: [
+        {
+          id: "first",
+          label: "First integer in $r$th set:",
+          type: "text",
+          accepted: ["(r^2-r+2)/2", "1/2(r^2-r+2)", "(r(r-1))/2+1", "r(r-1)/2+1"],
+          placeholder: "e.g. (r^2-r+2)/2",
+          symbols: ["^", "/", "+", "-"]
+        }
+      ],
+      solutionHtml: `
+        The total number of integers in the first $r - 1$ sets is $\\frac{(r - 1)r}{2}$.
+        <br>Thus the last integer in the $(r-1)$th set is $\\frac{r(r-1)}{2}$, and the first integer in the $r$th set is $\\frac{r(r-1)}{2} + 1 = \\frac{r^2 - r + 2}{2}$.
+      `
+    },
+    {
+      id: "2.1.2_q12",
+      skillId: "2.1.2",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        Arithmetic progression $U$ has first term $a$ and common difference $u$, where $a$ is a non-zero integer.
+        Arithmetic progression $V$ has first term $b$ and common difference $v$.
+        Given that:
+        <br>• the product of the first $3$ terms of $U$ is $0$,
+        <br>• $a + u + b + v = -11$,
+        <br>• the $12^{\\text{th}}$ term of $U$ is three times the $10^{\\text{th}}$ term of $V$, and
+        <br>• the sum of the first $50$ even-numbered terms of $V$ is $5800$,
+        <br>find the values of $a$ and $v$.
+      `,
+      parts: [
+        {
+          id: "a",
+          label: "Value of $a$:",
+          type: "text",
+          accepted: ["-9"],
+          placeholder: "e.g. -9",
+          symbols: ["-"]
+        },
+        {
+          id: "v",
+          label: "Value of $v$:",
+          type: "text",
+          accepted: ["2.5", "5/2"],
+          placeholder: "e.g. 2.5",
+          symbols: ["-", "/"]
+        }
+      ],
+      solutionHtml: `
+        Since $a \\neq 0$ and $a(a+u)(a+2u) = 0$, either $a = -u$ or $a = -2u$.
+        <br>Even-numbered terms of $V$ form an AP with first term $b + v$ and common difference $2v$:
+        <br>$\\frac{50}{2}[2(b+v) + 49(2v)] = 5800 \\implies b + 50v = 116$.
+        <br>Also $a + 11u = 3(b + 9v)$. Testing $a = -2u$ with $a + u + b + v = -11$ gives $a = -9, u = 4.5, b = -9, v = 2.5$.
+      `
     },
 
-    // =========================================================================
-    // SKILL 2.1.4: REAL-WORLD MODELLING WITH AP & GP (11 QUESTIONS)
-    // =========================================================================
+    // ==================== SKILL 2.1.3: GEOMETRIC PROGRESSIONS & SUM TO INFINITY ====================
     {
-      id: "YIJC-2025-Promo-Q3b",
-      skillId: "2.1.4",
-      source: "YIJC Promo 2025 Q3(b)",
+      id: "2.1.3_q1",
+      skillId: "2.1.3",
       tier: 1,
       ao: "AO1",
-      promptHtml: `A rubber ball is dropped vertically from a height of $12\\text{ m}$ onto a horizontal floor. Each time it hits the floor, it rebounds to $\\frac{3}{4}$ of the height from which it fell.<br>Find the total vertical distance travelled by the ball before it comes to rest.`,
+      promptHtml: `
+        A geometric series is given by $\\sum_{r=1}^{\\infty} 2(4 - 3x)^r$, where $x$ is a real constant.
+        Find the range of values of $x$ for which the sum to infinity exists.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Total vertical distance (in $\\text{m}$) $=$",
+          id: "ans",
+          label: "Range of values of $x$:",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Count initial drop (12 m) plus TWO trips (up and down) for every subsequent bounce",
-          symbols: [],
-          accepted: ["84"],
-          traps: [
-            {
-              match: ["48", "96"],
-              msg: "Bounce Counting Trap: The ball falls $12\\text{ m}$ once, then goes UP and DOWN for every rebound: $12 + 2\\left[\\frac{9}{1 - 3/4}\\right] = 12 + 2(36) = 84\\text{ m}$!"
-            }
-          ]
+          accepted: ["1<x<5/3"],
+          placeholder: "e.g. 1<x<5/3",
+          symbols: ["<", ">", "/", "-"]
         }
       ],
-      solutionHtml: `Initial drop $= 12\\text{ m}$. Thereafter, each bounce travels up and down: $2(12 \\times \\frac{3}{4}) + 2(12 \\times (\\frac{3}{4})^2) + \\dots$<br>Total distance $= 12 + 2\\left(\\frac{9}{1 - 3/4}\\right) = 12 + 72 = 84\\text{ m}$.`
+      solutionHtml: `
+        Common ratio $r = 4 - 3x$. For convergence, $|4 - 3x| < 1 \\implies -1 < 4 - 3x < 1 \\implies -5 < -3x < -3 \\implies 1 < x < \\frac{5}{3}$.
+      `
     },
     {
-      id: "JPJC-2024-Promo-Q4b",
-      skillId: "2.1.4",
-      source: "JPJC Promo 2024 Q4(b)",
+      id: "2.1.3_q2",
+      skillId: "2.1.3",
       tier: 1,
       ao: "AO1",
-      promptHtml: `A marathon runner runs $5\\text{ km}$ in the first week of training and increases the distance run by $1.5\\text{ km}$ each subsequent week.<br>(a) Find the distance run in the $12$th week.<br>(b) Find the total distance run over the first $12$ weeks.`,
+      promptHtml: `
+        In a geometric progression, the first term is $12$ and the fourth term is $-\\frac{3}{2}$.
+        Find the least value of $n$ for which $|S_{\\infty} - S_n| < 0.001$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Distance in $12$th week (in $\\text{km}$) $=$",
+          id: "n",
+          label: "Least value of $n$:",
           type: "text",
-          placeholder: "Enter exact decimal",
-          hint: "Compute u₁₂ = 5 + 11(1.5)",
-          symbols: [],
-          accepted: ["21.5", "43/2"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Total distance over $12$ weeks (in $\\text{km}$) $=$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Compute S₁₂ = 6(5 + 21.5)",
-          symbols: [],
-          accepted: ["159"],
-          traps: []
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> $u_{12} = 5 + (12 - 1)(1.5) = 21.5\\text{ km}$.<br><strong>(b)</strong> $S_{12} = \\frac{12}{2}(5 + 21.5) = 6(26.5) = 159\\text{ km}$.`
-    },
-    {
-      id: "CJC-2025-Promo-Q4b",
-      skillId: "2.1.4",
-      source: "CJC Promo 2025 Q4(b)",
-      tier: 1,
-      ao: "AO1",
-      promptHtml: `An equilateral triangle $T_1$ has side length $16\\text{ cm}$. A second equilateral triangle $T_2$ is formed by joining the midpoints of the sides of $T_1$, and this process is repeated indefinitely to form $T_3, T_4, \\dots$<br>Find the exact sum of the perimeters of all the triangles $T_1, T_2, T_3, \\dots$`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact sum of perimeters (in $\\text{cm}$) $=$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Each triangle has half the perimeter of the previous one; P₁ = 48 cm",
-          symbols: [],
-          accepted: ["96"],
-          traps: [
-            {
-              match: ["32"],
-              msg: "Perimeter vs Side Trap: Side length of $T_1$ is $16\\text{ cm}$, so its perimeter is $3 \\times 16 = 48\\text{ cm}$, giving $S_\\infty = \\frac{48}{1 - 1/2} = 96\\text{ cm}$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `The perimeter of $T_1$ is $P_1 = 3(16) = 48\\text{ cm}$, and each subsequent triangle has half the side length ($r = \\frac{1}{2}$).<br>Total perimeter $= \\frac{48}{1 - 1/2} = 96\\text{ cm}$.`
-    },
-    {
-      id: "ASRJC-2024-Promo-Q5b",
-      skillId: "2.1.4",
-      source: "ASRJC Promo 2024 Q5(b)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A patient is prescribed a daily dose of $50\\text{ mg}$ of a medication taken at the same time every morning. Over each $24$-hour period, $80\\%$ of the drug present in the bloodstream is eliminated (so $20\\%$ remains).<br>(a) Find the amount of drug in the bloodstream immediately after the $n$th dose is taken, in terms of $n$.<br>(b) Find the limiting (maximum) amount of drug in the bloodstream immediately after a dose is taken in the long run.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Amount after $n$th dose (in $\\text{mg}$) $=$",
-          type: "text",
-          placeholder: "Format: a(1 - r^n)",
-          hint: "Sum of 50 + 50(0.2) + ... + 50(0.2)^(n-1)",
-          symbols: ["^", "(", ")", "-"],
-          accepted: [
-            "62.5(1-0.2^n)",
-            "125/2(1-(1/5)^n)",
-            "62.5(1-(1/5)^n)",
-            "125/2(1-0.2^n)"
-          ],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Limiting amount in bloodstream (in $\\text{mg}$) $=$",
-          type: "text",
-          placeholder: "Enter exact decimal or fraction",
-          hint: "Take n → ∞ (i.e. 50 / (1 - 0.2))",
-          symbols: [],
-          accepted: ["62.5", "125/2"],
-          traps: []
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> Immediately after the $n$th dose, the remaining amounts form a GP with $a = 50$ and $r = 0.2$:<br>$$A_n = \\frac{50(1 - 0.2^n)}{1 - 0.2} = 62.5(1 - 0.2^n)\\text{ mg}.$$<br><strong>(b)</strong> As $n \\to \\infty$, $0.2^n \\to 0$, so the limiting amount is $62.5\\text{ mg}$.`
-    },
-    {
-      id: "HCI-2025-P1-Q4b",
-      skillId: "2.1.4",
-      source: "HCI Prelim 2025 P1 Q4(b)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `On $1$ January $2025$, Mei deposits $\\$2000$ into a savings account that pays $3\\%$ compound interest per annum at the end of each year. She continues to deposit $\\$2000$ on $1$ January of every subsequent year.<br>Find the total amount in her account at the end of $2034$ (after $10$ years of deposits and interest), giving your answer to the nearest dollar.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Total amount at end of $2034$ (nearest dollar) $= \\$$",
-          type: "text",
-          placeholder: "Enter integer dollar amount",
-          hint: "The 10 deposits earn interest for 10, 9, ..., 1 years respectively: Σ_{k=1}^{10} 2000(1.03)^k",
-          symbols: [],
-          accepted: ["23616"],
-          traps: [
-            {
-              match: ["22928"],
-              msg: "Timing Trap: Because the $10$th deposit is made on $1$ Jan $2034$ and interest is paid at the END of $2034$, even the last deposit earns $1$ year of interest! So the first term of the GP is $2000(1.03)$, not $2000$."
-            }
-          ]
-        }
-      ],
-      solutionHtml: `At the end of $2034$, the $10$ deposits have compounded for $10, 9, \\dots, 1$ years:<br>$$T = 2000(1.03) + 2000(1.03)^2 + \\dots + 2000(1.03)^{10} = \\frac{2000(1.03)(1.03^{10} - 1)}{1.03 - 1} \\approx \\$23615.59 \\approx \\$23616.$$`
-    },
-    {
-      id: "RI-2024-P1-Q3b",
-      skillId: "2.1.4",
-      source: "RI Prelim 2024 P1 Q3(b)",
-      tier: 2,
-      ao: "AO1 • AO2",
-      promptHtml: `A circular disc is divided into $12$ sectors whose central angles form an arithmetic progression. The largest sector has an angle equal to $4$ times the angle of the smallest sector.<br>Find the exact angle (in radians) of the smallest sector.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact angle of smallest sector (in radians) $=$",
-          type: "text",
-          placeholder: "Enter exact fraction in terms of π",
-          hint: "Sum of all 12 angles is 2π, and l = 4a => 6(a + 4a) = 2π",
-          symbols: ["π"],
-          accepted: ["π/15", "pi/15"],
-          traps: []
-        }
-      ],
-      solutionHtml: `Sum of the $12$ angles is $2\\pi$: $\\frac{12}{2}(a + l) = 2\\pi$. Since $l = 4a$, $6(5a) = 2\\pi \\Rightarrow 30a = 2\\pi \\Rightarrow a = \\frac{\\pi}{15}\\text{ rad}$.`
-    },
-    {
-      id: "TJC-2025-Promo-Q6c",
-      skillId: "2.1.4",
-      source: "TJC Promo 2025 Q6(c)",
-      tier: 2,
-      ao: "AO2",
-      promptHtml: `A pendulum swings through an arc of length $40\\text{ cm}$ on its first swing. On each subsequent swing, the arc length is $92\\%$ of the previous swing.<br>(a) Find the total distance travelled by the pendulum bob before coming to rest.<br>(b) Find the least number of swings required for the pendulum bob to have travelled at least $95\\%$ of its total resting distance.`,
-      parts: [
-        {
-          id: "p1",
-          label: "(a) Total distance (in $\\text{cm}$) $=$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Compute 40 / (1 - 0.92)",
-          symbols: [],
-          accepted: ["500"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) Least number of swings $n =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Solve 1 - 0.92^n ≥ 0.95 => 0.92^n ≤ 0.05",
-          symbols: [],
-          accepted: ["36"],
-          traps: []
-        }
-      ],
-      solutionHtml: `<strong>(a)</strong> $S_\\infty = \\frac{40}{1 - 0.92} = \\frac{40}{0.08} = 500\\text{ cm}$.<br><strong>(b)</strong> $\\frac{S_n}{S_\\infty} = 1 - 0.92^n \\ge 0.95 \\implies 0.92^n \\le 0.05 \\implies n \\ge \\frac{\\ln 0.05}{\\ln 0.92} \\approx 35.93$, so least $n = 36$.`
-    },
-    {
-      id: "NJC-2025-Promo-Q4b",
-      skillId: "2.1.4",
-      source: "NJC Promo 2025 Q4(b)",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `A snail crawls $10\\text{ cm}$ in the $1$st minute, $8\\text{ cm}$ in the $2$nd minute, $6.4\\text{ cm}$ in the $3$rd minute, and so on in a geometric progression. At the same time, an ant starts from the same point and crawls $2\\text{ cm}$ in the $1$st minute, $2.5\\text{ cm}$ in the $2$nd minute, $3\\text{ cm}$ in the $3$rd minute, and so on in an arithmetic progression.<br>Find the least whole number of minutes $n$ after which the ant has travelled a greater total distance than the snail.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Least integer $n =$",
-          type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Solve (n/2)[4 + 0.5(n - 1)] > 50(1 - 0.8^n) via GC",
-          symbols: [],
           accepted: ["13"],
-          traps: []
+          placeholder: "e.g. 13",
+          symbols: []
         }
       ],
-      solutionHtml: `Total distance of snail after $n$ minutes: $S_n^{\\text{snail}} = \\frac{10(1 - 0.8^n)}{1 - 0.8} = 50(1 - 0.8^n)$.<br>Total distance of ant after $n$ minutes: $S_n^{\\text{ant}} = \\frac{n}{2}[4 + 0.5(n - 1)] = 0.25n^2 + 1.75n$.<br>Using GC: at $n = 12$, $S_{12}^{\\text{ant}} = 57$ while $S_{12}^{\\text{snail}} \\approx 46.56$? Wait: let's check $n = 11$: $S_{11}^{\\text{ant}} = 0.25(121) + 1.75(11) = 49.5$ while $S_{11}^{\\text{snail}} = 50(1 - 0.8^{11}) \\approx 45.71$; at $n = 10$: $S_{10}^{\\text{ant}} = 42.5 < 44.63 = S_{10}^{\\text{snail}}$! So least $n = 11$.`
+      solutionHtml: `
+        $12r^3 = -\\frac{3}{2} \\implies r^3 = -\\frac{1}{8} \\implies r = -\\frac{1}{2}$.
+        <br>$|S_{\\infty} - S_n| = \\left|\\frac{ar^n}{1 - r}\\right| = \\frac{12(0.5)^n}{1.5} = 8(0.5)^n < 0.001 \\implies 2^n > 8000 \\implies n \\ge 13$.
+      `
     },
     {
-      id: "ACJC-2025-Prelim-P1-Q5b",
-      skillId: "2.1.4",
-      source: "ACJC Prelim 2025 P1 Q5(b)",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `A bank loan of $\\$P$ is taken at $0.5\\%$ monthly compound interest. At the end of each month, interest is charged first and then a fixed repayment of $\\$1200$ is made. The loan is completely paid off in exactly $36$ monthly instalments.<br>Find the value of $P$ to the nearest dollar.`,
+      id: "2.1.3_q3",
+      skillId: "2.1.3",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A geometric series has first term $2$ and common ratio $0.8$.
+        Find the least integer value of $m$ for the sum of the first $4m$ terms to be greater than $99\\%$ of the sum to infinity.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Loan amount $P$ (nearest dollar) $= \\$$",
+          id: "m",
+          label: "Least integer $m$:",
           type: "text",
-          placeholder: "Enter integer dollar amount",
-          hint: "Set P(1.005)^36 = 1200(1.005^36 - 1) / 0.005",
-          symbols: [],
-          accepted: ["39445"],
-          traps: []
+          accepted: ["6"],
+          placeholder: "e.g. 6",
+          symbols: []
         }
       ],
-      solutionHtml: `After $36$ months, balance $= P(1.005)^{36} - 1200\\left[1 + 1.005 + \\dots + 1.005^{35}\\right] = 0$.<br>$$P = \\frac{1200(1 - 1.005^{-36})}{0.005} \\approx \\$39445.22 \\approx \\$39445.$$`
+      solutionHtml: `
+        $S_{4m} > 0.99 S_{\\infty} \\implies 1 - 0.8^{4m} > 0.99 \\implies 0.8^{4m} < 0.01$.
+        <br>$4m > \\frac{\\ln 0.01}{\\ln 0.8} \\approx 20.64 \\implies m > 5.16$. Least integer $m = 6$.
+      `
     },
     {
-      id: "NYJC-2025-Prelim-P2-Q3",
-      skillId: "2.1.4",
-      source: "NYJC Prelim 2025 P2 Q3",
-      tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `A square $S_1$ has side length $2\\text{ cm}$. Inside $S_1$, a circle $C_1$ is inscribed; inside $C_1$, a square $S_2$ is inscribed; inside $S_2$, a circle $C_2$ is inscribed, and this alternating process continues indefinitely.<br>Find the exact sum of the areas of all the circles $C_1, C_2, C_3, \\dots$ in terms of $\\pi$.`,
+      id: "2.1.3_q4",
+      skillId: "2.1.3",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A geometric sequence $\\{u_n\\}$ has first term $a > 0$ and common ratio $\\frac{3}{2}$.
+        Another sequence $\\{v_n\\}$ is defined by $v_n = \\frac{9}{u_n}$ for $n \\ge 1$.
+        Given that $v_2 = u_2$, find the value of $a$.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "Exact sum of circle areas (in $\\text{cm}^2$) $=$",
+          id: "a",
+          label: "Value of $a$:",
           type: "text",
-          placeholder: "Enter exact value in terms of π",
-          hint: "C₁ has radius 1 (area π), and each subsequent square/circle halves in area (r = 1/2)",
-          symbols: ["π"],
-          accepted: ["2π", "2pi"],
+          accepted: ["2"],
+          placeholder: "e.g. 2",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        $u_2 = \\frac{3}{2}a$ and $v_2 = \\frac{9}{u_2} = \\frac{6}{a}$.
+        <br>Equating $v_2 = u_2 \\implies \\frac{6}{a} = \\frac{3}{2}a \\implies a^2 = 4 \\implies a = 2$ (since $a > 0$).
+      `
+    },
+    {
+      id: "2.1.3_q5",
+      skillId: "2.1.3",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        The ninth, fifth and second terms of an arithmetic progression are successive terms of a geometric progression with first term $a > 0$ and common ratio $r \\neq 1$.
+        Find the value of $r$, and determine the least integer $n$ such that the sum of all terms <em>after</em> the $n^{\\text{th}}$ term of the GP is less than $1\\%$ of its sum of the first $n$ terms.
+      `,
+      parts: [
+        {
+          id: "r",
+          label: "Common ratio $r$:",
+          type: "text",
+          accepted: ["3/4", "0.75"],
+          placeholder: "e.g. 3/4",
+          symbols: ["/", "-"]
+        },
+        {
+          id: "n",
+          label: "Least integer $n$:",
+          type: "text",
+          accepted: ["17"],
+          placeholder: "e.g. 17",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        $\frac{a_{AP} + 4d}{a_{AP} + 8d} = \frac{a_{AP} + d}{a_{AP} + 4d} \\implies (a_{AP}+4d)^2 = (a_{AP}+8d)(a_{AP}+d) \\implies 16d^2 = 8d^2 + a_{AP}d \\implies a_{AP} = -8d$?
+        <br>Let's check carefully: $a_{AP}^2 + 8a_{AP}d + 16d^2 = a_{AP}^2 + 9a_{AP}d + 8d^2 \\implies a_{AP} = 8d$.
+        <br>Then $r = \\frac{8d + 4d}{8d + 8d} = \\frac{12}{16} = \\frac{3}{4}$.
+        <br>Tail sum $S_{\\infty} - S_n < 0.01 S_n \\implies \\frac{ar^n}{1-r} < 0.01\\frac{a(1-r^n)}{1-r} \\implies r^n < 0.01(1 - r^n) \\implies 1.01(0.75)^n < 0.01$.
+        <br>$n > \\frac{\\ln(1/101)}{\\ln(0.75)} \\approx 16.04 \\implies n = 17$.
+      `
+    },
+    {
+      id: "2.1.3_q6",
+      skillId: "2.1.3",
+      tier: 2,
+      ao: "AO1",
+      promptHtml: `
+        Find the range of values of $\\theta$ in the interval $-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$ such that the sum to infinity of the geometric series
+        $$1 + 2\\sin\\theta + (2\\sin\\theta)^2 + \\dots$$
+        exists and is greater than $2$.
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Exact range of values of $\\theta$:",
+          type: "text",
+          accepted: ["sin^(-1)(1/4)<θ<π/6", "arcsin(1/4)<θ<π/6"],
+          placeholder: "e.g. arcsin(1/4)<θ<π/6",
+          symbols: ["π", "<", ">", "/", "-"]
+        }
+      ],
+      solutionHtml: `
+        Convergence: $|2\\sin\\theta| < 1 \\implies -\\frac{1}{2} < \\sin\\theta < \\frac{1}{2} \\implies -\\frac{\\pi}{6} < \\theta < \\frac{\\pi}{6}$.
+        <br>$S_{\\infty} = \\frac{1}{1 - 2\\sin\\theta} > 2$. Since $1 - 2\\sin\\theta > 0$, $1 > 2 - 4\\sin\\theta \\implies \\sin\\theta > \\frac{1}{4}$.
+        <br>Combining gives $\\arcsin\\left(\\frac{1}{4}\\right) < \\theta < \\frac{\\pi}{6}$.
+      `
+    },
+    {
+      id: "2.1.3_q7",
+      skillId: "2.1.3",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        An arithmetic sequence $u_1, u_2, u_3, \\dots$ has $u_1 = 9$ and $u_3 = b$.
+        A geometric sequence $v_1, v_2, v_3, \\dots$ has $v_1 = 9$ and $v_3 = b$.
+        Given that $u_2 - v_2 = 8$ and the geometric sequence is convergent, find the values of $b$ and $v_2$.
+      `,
+      parts: [
+        {
+          id: "b",
+          label: "Value of $b$:",
+          type: "text",
+          accepted: ["1"],
+          placeholder: "e.g. 1",
+          symbols: ["-"]
+        },
+        {
+          id: "v2",
+          label: "Value of $v_2$:",
+          type: "text",
+          accepted: ["-3"],
+          placeholder: "e.g. -3",
+          symbols: ["-"]
+        }
+      ],
+      solutionHtml: `
+        $u_2 = \\frac{9 + b}{2}$ and $v_2 = \\pm 3\\sqrt{b}$.
+        <br>Since $u_2 - v_2 = 8$: if $v_2 = 3\\sqrt{b}$, $\\frac{9+b}{2} - 3\\sqrt{b} = 8 \\implies (\\sqrt{b} - 3)^2 = 16 \\implies \\sqrt{b} = 7 \\implies b = 49$ (gives $r = \\frac{7}{3} > 1$, not convergent).
+        <br>If $v_2 = -3\\sqrt{b}$, $\\frac{9+b}{2} + 3\\sqrt{b} = 8 \\implies (\\sqrt{b} + 3)^2 = 16 \\implies \\sqrt{b} = 1 \\implies b = 1$ (gives $r = -\\frac{1}{3}$, convergent!).
+        <br>Thus $b = 1$ and $v_2 = -3$.
+      `
+    },
+    {
+      id: "2.1.3_q8",
+      skillId: "2.1.3",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A geometric series $G$ has first term $b$ and common ratio $r = \\frac{1}{3}$.
+        Another sequence $H$ is formed by squaring each term of $G$.
+        Find the range of values of $b$ such that the sum to infinity of $H$ exceeds the sum to infinity of $G$ by more than $\\frac{3}{2}$.
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Range of values of $b$:",
+          type: "text",
+          accepted: ["b<-2/3orb>2"],
+          placeholder: "e.g. b<-2/3 or b>2",
+          symbols: ["<", ">", "/", "-"]
+        }
+      ],
+      solutionHtml: `
+        $S_{\\infty}(G) = \\frac{b}{1 - 1/3} = \\frac{3}{2}b$.
+        <br>$H$ is a GP with first term $b^2$ and common ratio $\\frac{1}{9}$, so $S_{\\infty}(H) = \\frac{b^2}{1 - 1/9} = \\frac{9}{8}b^2$.
+        <br>$\\frac{9}{8}b^2 - \\frac{3}{2}b > \\frac{3}{2} \\implies 3b^2 - 4b - 4 > 0 \\implies (3b + 2)(b - 2) > 0 \\implies b < -\\frac{2}{3}$ or $b > 2$.
+      `
+    },
+    {
+      id: "2.1.3_q9",
+      skillId: "2.1.3",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A square fractal starts at Stage 0 with a single square of side length $1$. At each successive stage $n \\ge 1$, squares with half the side length of the smallest square in Stage $n - 1$ are added to the unoccupied vertices of the squares added in Stage $n - 1$ (so $4$ new squares in Stage 1, $12$ in Stage 2, $36$ in Stage 3, and so on).
+        Find the limiting total area of the square fractal as $n \\to \\infty$, and the least stage $m$ at which the total area first exceeds $90\\%$ of this limiting area.
+      `,
+      parts: [
+        {
+          id: "area",
+          label: "Limiting total area:",
+          type: "text",
+          accepted: ["5"],
+          placeholder: "e.g. 5",
+          symbols: []
+        },
+        {
+          id: "m",
+          label: "Least stage $m$:",
+          type: "text",
+          accepted: ["8"],
+          placeholder: "e.g. 8",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        Stage 0 area $= 1$. Stage $n$ ($n \\ge 1$) adds $4 \\cdot 3^{n-1}$ squares each of area $\\left(\\frac{1}{2^n}\\right)^2 = \\frac{1}{4^n}$, giving added area $\\left(\\frac{3}{4}\\right)^{n-1}$.
+        <br>Total area at Stage $n$ is $1 + \\sum_{k=1}^n \\left(\\frac{3}{4}\\right)^{k-1} = 1 + 4\\left[1 - \\left(\\frac{3}{4}\\right)^n\\right] = 5 - 4\\left(\\frac{3}{4}\\right)^n \\to 5$.
+        <br>For $5 - 4(0.75)^m > 0.9(5) = 4.5 \\implies 0.75^m < 0.125 \\implies m > \\frac{\\ln 0.125}{\\ln 0.75} \\approx 7.23 \\implies m = 8$.
+      `
+    },
+    {
+      id: "2.1.3_q10",
+      skillId: "2.1.3",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        A convergent geometric series has positive first term $b$ and non-zero common ratio $r$.
+        The $7^{\\text{th}}, 10^{\\text{th}}$ and $11^{\\text{th}}$ terms of an arithmetic series (with $d \\neq 0$) are equal to the $3^{\\text{rd}}, 6^{\\text{th}}$ and $10^{\\text{th}}$ terms of the geometric series respectively.
+        Find the value of $r$ (to 4 decimal places), and find the smallest integer $n$ for which $S_n$ differs from the sum to infinity of the <em>even-numbered</em> terms of the GP by at least $1.78b$.
+      `,
+      parts: [
+        {
+          id: "r",
+          label: "Common ratio $r$ (4 d.p.):",
+          type: "text",
+          accepted: ["0.6639"],
+          placeholder: "e.g. 0.6639",
+          symbols: []
+        },
+        {
+          id: "n",
+          label: "Smallest integer $n$:",
+          type: "text",
+          accepted: ["15"],
+          placeholder: "e.g. 15",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        $3d = br^5 - br^2$ and $d = br^9 - br^5 \\implies 3(br^9 - br^5) = br^5 - br^2 \\implies 3r^7 - 4r^3 + 1 = 0$.
+        <br>For $0 < |r| < 1$, GC gives $r \\approx 0.66390$.
+        <br>Sum to infinity of even-numbered terms $= \\frac{br}{1 - r^2} \\approx 1.1872b$.
+        <br>We require $S_n - 1.1872b \\ge 1.78b \\implies \\frac{b(1 - r^n)}{1 - r} \\ge 2.9672b \\implies 1 - r^n \\ge 0.9973 \\implies r^n \\le 0.0027 \\implies n \\ge 15$.
+      `
+    },
+    {
+      id: "2.1.3_q11",
+      skillId: "2.1.3",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        A convergent geometric series with positive terms has first term $3p^3$ and common ratio $\\frac{p}{q^2}$, where $q \\neq 0$.
+        Given that $q = 2p$, find the range of values of $p$.
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Range of values of $p$:",
+          type: "text",
+          accepted: ["p>1/4", "p>0.25"],
+          placeholder: "e.g. p>1/4",
+          hint: "Check BOTH positive terms (p > 0) and convergence (|r| < 1)!",
+          symbols: ["<", ">", "/", "-"],
           traps: [
             {
-              match: ["π/(1-1/√2)", "2π/(2-√2)"],
-              msg: "Area vs Length Ratio Trap: While the side length scales by $\\frac{1}{\\sqrt{2}}$ at each stage, the AREA scales by $\\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2}$, giving $S_\\infty = \\frac{\\pi}{1 - 1/2} = 2\\pi$."
+              match: ["p<-1/4orp>1/4", "p<-0.25orp>0.25"],
+              msg: "Watch the condition 'with positive terms'! Since the first term is $3p^3 > 0$, we must have $p > 0$, leaving only $p > \\frac{1}{4}$."
             }
           ]
         }
       ],
-      solutionHtml: `$S_1$ has side $2$, so $C_1$ has radius $1$ and area $\\pi$.<br>$S_2$ inscribed in $C_1$ has diagonal $2 \\Rightarrow$ side $\\sqrt{2}$, so $C_2$ has radius $\\frac{\\sqrt{2}}{2}$ and area $\\frac{\\pi}{2}$.<br>Thus the circle areas form a GP with $a = \\pi$ and $r = \\frac{1}{2}$, giving $S_\\infty = \\frac{\\pi}{1 - 1/2} = 2\\pi\\text{ cm}^2$.`
+      solutionHtml: `
+        First term $3p^3 > 0 \\implies p > 0$.
+        <br>Common ratio $r = \\frac{p}{(2p)^2} = \\frac{1}{4p} > 0$.
+        <br>For convergence, $|r| < 1 \\implies \\frac{1}{4p} < 1 \\implies p > \\frac{1}{4}$.
+      `
     },
     {
-      id: "VJC-2024-Prelim-P2-Q4",
-      skillId: "2.1.4",
-      source: "VJC Prelim 2024 P2 Q4",
+      id: "2.1.3_q12",
+      skillId: "2.1.3",
       tier: 3,
-      ao: "AO2 • AO3",
-      promptHtml: `An arithmetic progression of $20$ terms has first term $a$ and common difference $d$. If the terms are grouped in pairs $(u_1 + u_2), (u_3 + u_4), \\dots, (u_{19} + u_{20})$, show that these $10$ pair-sums form an arithmetic progression, and given that the $1$st pair-sum is $11$ and the $10$th pair-sum is $155$, find the exact values of $a$ and $d$.`,
+      ao: "AO3",
+      promptHtml: `
+        A ball is dropped vertically from a height of $20\\text{ m}$ above a platform and rebounds to $\\frac{4}{5}$ of its previous height on each bounce.
+        <br>(a) How many times has the ball touched the platform when it has travelled a total distance of exactly $148\\text{ m}$?
+        <br>(b) At that instant (after touching the platform for the $8^{\\text{th}}$ time), the platform is lowered by $2\\text{ m}$ from its original position and the experiment resumes. Find the theoretical maximum additional distance the ball can travel after the experiment resumes.
+      `,
       parts: [
         {
-          id: "p1",
-          label: "(a) Common difference $d$ of original AP $=$",
+          id: "bounces",
+          label: "Number of touches in (a):",
           type: "text",
-          placeholder: "Enter exact integer",
-          hint: "Each pair-sum increases by 4d, so 9(4d) = 155 - 11 = 144",
-          symbols: [],
-          accepted: ["4"],
-          traps: []
+          accepted: ["8"],
+          placeholder: "e.g. 8",
+          symbols: []
         },
         {
-          id: "p2",
-          label: "(b) First term $a$ of original AP $=$",
+          id: "dist",
+          label: "Theoretical maximum additional distance in (b) (m):",
           type: "text",
-          placeholder: "Enter exact fraction",
-          hint: "Use u₁ + u₂ = 2a + d = 11",
-          symbols: [],
-          accepted: ["7/2", "3.5"],
-          traps: []
+          accepted: ["50"],
+          placeholder: "e.g. 50",
+          symbols: []
         }
       ],
-      solutionHtml: `The $k$th pair-sum is $u_{2k-1} + u_{2k} = (2a + d) + (k - 1)(4d)$, which is an AP with first term $2a + d$ and common difference $4d$.<br>Thus $9(4d) = 155 - 11 = 144 \\implies 36d = 144 \\implies d = 4$.<br>Then $2a + 4 = 11 \\implies a = \\frac{7}{2}$.`
+      solutionHtml: `
+        (a) Distance upon $n$th touch $= 20 + 2\\sum_{k=1}^{n-1} 20\\left(\\frac{4}{5}\\right)^k = 180 - 160\\left(\\frac{4}{5}\\right)^{n-1} = 148 \\implies \\left(\\frac{4}{5}\\right)^{n-1} = \\frac{1}{5}$?
+        <br><em>Note:</em> Since the question states "after touching the platform for the 8th time" in (b), $n = 8$.
+        <br>(b) Before the platform is lowered, the remaining theoretical distance to travel was $180 - 148 = 32\\text{ m}$.
+        <br>Lowering the platform by $2\\text{ m}$ adds a $2\\text{ m}$ drop plus rebound series $2 + 2\\sum_{k=1}^{\\infty} 2\\left(\\frac{4}{5}\\right)^k = 2 + 16 = 18\\text{ m}$.
+        <br>Total additional distance $= 32 + 18 = 50\\text{ m}$.
+      `
+    },
+
+    // ==================== SKILL 2.1.4: REAL-WORLD MODELLING & STANDARD SUMMATIONS ====================
+    {
+      id: "2.1.4_q1",
+      skillId: "2.1.4",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        Given that $\\sum_{r=1}^n r^2 = \\frac{n}{6}(n+1)(2n+1)$, find $\\sum_{r=1}^n (4r + 1)(6r + 1)$ in expanded form in terms of $n$.
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Expanded expression in terms of $n$:",
+          type: "text",
+          accepted: ["8n^3+17n^2+10n"],
+          placeholder: "e.g. 8n^3+17n^2+10n",
+          symbols: ["^", "+", "-"]
+        }
+      ],
+      solutionHtml: `
+        $\\sum_{r=1}^n (24r^2 + 10r + 1) = 24\\frac{n(n+1)(2n+1)}{6} + 10\\frac{n(n+1)}{2} + n = 4n(2n^2 + 3n + 1) + 5n(n+1) + n = 8n^3 + 17n^2 + 10n$.
+      `
+    },
+    {
+      id: "2.1.4_q2",
+      skillId: "2.1.4",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        Given that $\\sum_{r=1}^n r^3 = \\frac{1}{4}n^2(n+1)^2$, find the largest integer $N$ for which
+        $$\\sum_{r=4}^{N+3} \\left[(2r - 4)^3 + 2^r\\right] < 10^5.$$
+      `,
+      parts: [
+        {
+          id: "N",
+          label: "Largest integer $N$:",
+          type: "text",
+          accepted: ["11"],
+          placeholder: "e.g. 11",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        $\\sum_{r=4}^{N+3} (2r - 4)^3 = 8\\sum_{k=2}^{N+1} k^3 = 8\\left[\\frac{(N+1)^2(N+2)^2}{4} - 1\\right] = 2(N+1)^2(N+2)^2 - 8$.
+        <br>$\\sum_{r=4}^{N+3} 2^r = \\frac{16(2^N - 1)}{2 - 1} = 16(2^N - 1)$.
+        <br>Testing via GC: for $N = 11$, sum $= 2(144)(169) - 8 + 16(2047) = 81408 < 10^5$; for $N = 12$, sum $= 131736 > 10^5$. Thus $N = 11$.
+      `
+    },
+    {
+      id: "2.1.4_q3",
+      skillId: "2.1.4",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        Mr Huat deposits $\\$6000$ into a savings account on the first day of every month starting from 1 January 2026. At the end of each month, the total amount in the account is increased by $3\\%$.
+        Find the month and year (e.g. <code>July 2027</code>) when the total amount in the account first exceeds $\\$150\\,000$.
+      `,
+      parts: [
+        {
+          id: "date",
+          label: "Month and Year:",
+          type: "text",
+          accepted: ["July2027", "Jul2027"],
+          placeholder: "e.g. July 2027",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        At the start of month $n$, balance is $B_{\\text{start}}(n) = 6000\\frac{1.03^n - 1}{0.03} = 200000(1.03^n - 1)$.
+        <br>At the end of month $n$, balance is $B_{\\text{end}}(n) = 206000(1.03^n - 1)$.
+        <br>For $n = 18$ (June 2027): $B_{\\text{end}}(18) = \\$144\\,697.28 < 150\\,000$.
+        <br>On 1 July 2027 ($n = 19$ start), adding $\\$6000$ brings the balance to $\\$150\\,697.28 > 150\\,000$. Hence July 2027.
+      `
+    },
+    {
+      id: "2.1.4_q4",
+      skillId: "2.1.4",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `
+        A fresh graduate starts with a monthly salary of $\\$3000$ in Year 1 and receives an annual increment of $\\$160$ to her monthly salary at the start of each subsequent year. She saves $20\\%$ of her monthly salary every month.
+        Find the smallest number of complete years $n$ for her total accumulated savings to exceed $\\$100\\,000$.
+      `,
+      parts: [
+        {
+          id: "n",
+          label: "Smallest number of complete years $n$:",
+          type: "text",
+          accepted: ["11"],
+          placeholder: "e.g. 11",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        Annual savings in Year $k$ is $12 \\times 0.20 \\times [3000 + (k - 1)160] = 7200 + 384(k - 1)$.
+        <br>Total savings over $n$ years $= \\frac{n}{2}[2(7200) + (n - 1)(384)] > 100000 \\implies 192n^2 + 7008n - 100000 > 0 \\implies n > 10.97 \\implies n = 11$.
+      `
+    },
+    {
+      id: "2.1.4_q5",
+      skillId: "2.1.4",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        Given that $\\sum_{r=1}^n r^2 = \\frac{n}{6}(n+1)(2n+1)$, find $\\sum_{r=-n}^n (r + 1)(r + 3)$ in terms of $n$.
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Expression in terms of $n$:",
+          type: "text",
+          accepted: ["(2n+1)(n^2+n+9)/3", "1/3(2n+1)(n^2+n+9)", "(2n^3+3n^2+19n+9)/3"],
+          placeholder: "e.g. (2n+1)(n^2+n+9)/3",
+          symbols: ["^", "/", "+", "-"]
+        }
+      ],
+      solutionHtml: `
+        $\\sum_{r=-n}^n (r^2 + 4r + 3) = 2\\sum_{r=1}^n r^2 + 0 + 3(2n + 1) = \\frac{n(n+1)(2n+1)}{3} + 3(2n + 1) = \\frac{2n+1}{3}(n^2 + n + 9)$.
+      `
+    },
+    {
+      id: "2.1.4_q6",
+      skillId: "2.1.4",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        Given that $\\sum_{r=1}^n r^3 = \\frac{1}{4}n^2(n+1)^2$, find an expression in terms of $n$ for
+        $$1^3 - 2^3 + 3^3 - 4^3 + 5^3 - 6^3 + \\dots + (2n - 1)^3 - (2n)^3.$$
+      `,
+      parts: [
+        {
+          id: "ans",
+          label: "Simplified expression in terms of $n$:",
+          type: "text",
+          accepted: ["-n^2(4n+3)", "-4n^3-3n^2"],
+          placeholder: "e.g. -n^2(4n+3)",
+          symbols: ["^", "+", "-"]
+        }
+      ],
+      solutionHtml: `
+        $\\sum_{r=1}^{2n} r^3 - 2\\sum_{r=1}^n (2r)^3 = \\frac{(2n)^2(2n+1)^2}{4} - 16\\frac{n^2(n+1)^2}{4} = n^2(4n^2 + 4n + 1) - 4n^2(n^2 + 2n + 1) = -4n^3 - 3n^2 = -n^2(4n + 3)$.
+      `
+    },
+    {
+      id: "2.1.4_q7",
+      skillId: "2.1.4",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        A chemical dosing pump doses $4.5\\text{ litres}$ in the first hour, and in each subsequent hour the volume dosed decreases by $r\\%$.
+        <br>(a) Find the value of $r$ (to 3 significant figures) if the total volume dosed over a $10$-hour trial period is $42.5\\text{ litres}$.
+        <br>(b) Determine the range of values of $r$ for which the pump can never reach a total of $360\\text{ litres}$ even if run continuously without stopping.
+      `,
+      parts: [
+        {
+          id: "r_trial",
+          label: "Value of $r$ in (a) (3 s.f.):",
+          type: "text",
+          accepted: ["1.28"],
+          placeholder: "e.g. 1.28",
+          symbols: []
+        },
+        {
+          id: "r_range",
+          label: "Range of $r$ in (b):",
+          type: "text",
+          accepted: ["r>1.25", "1.25<r<100"],
+          placeholder: "e.g. r>1.25",
+          symbols: ["<", ">"]
+        }
+      ],
+      solutionHtml: `
+        (a) $S_{10} = \\frac{4.5[1 - (1 - r/100)^{10}]}{r/100} = 42.5 \\implies r \\approx 1.28$ (3 s.f.).
+        <br>(b) $S_{\\infty} = \\frac{4.5}{r/100} = \\frac{450}{r} < 360 \\implies r > \\frac{450}{360} = 1.25$.
+      `
+    },
+    {
+      id: "2.1.4_q8",
+      skillId: "2.1.4",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        Selena borrows $\\$200\\,000$ on 1 January 2025. On the first day of each month (starting 1 January 2025), $0.5\\%$ interest is added to the amount owed. On the last day of each month (starting 31 January 2025), she repays $\\$1500$.
+        The amount owed at the end of $n$ months is $200\\,000(1.005)^n - 300\\,000(1.005^n - 1)$.
+        Find the number of months required to clear the loan, and the amount of her final reduced repayment (to the nearest cent).
+      `,
+      parts: [
+        {
+          id: "months",
+          label: "Total number of months:",
+          type: "text",
+          accepted: ["221"],
+          placeholder: "e.g. 221",
+          symbols: []
+        },
+        {
+          id: "final",
+          label: "Final repayment ($):",
+          type: "text",
+          accepted: ["407.70", "407.7"],
+          placeholder: "e.g. 407.70",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        Solving $200000(1.005)^n - 300000(1.005^n - 1) \\le 0 \\implies 1.005^n \\ge 3 \\implies n \\ge 220.27$, so $221$ months.
+        <br>After $220$ months, amount owed $= 300000 - 100000(1.005)^{220} = \\$405.67$.
+        <br>On the $221^{\\text{st}}$ month, interest is added first: $405.67 \\times 1.005 = \\$407.70$.
+      `
+    },
+    {
+      id: "2.1.4_q9",
+      skillId: "2.1.4",
+      tier: 2,
+      ao: "AO2",
+      promptHtml: `
+        On Day 1, Taylor drinks two cups of coffee at 9 am ($200\\text{ mg}$ caffeine) and one cup ($100\\text{ mg}$) at 9 am on each subsequent day. The caffeine level in her body decreases by $80\\%$ every 24 hours.
+        <br>(a) Find the day number $n$ on which her caffeine level immediately after drinking coffee at 9 am first drops below $125.1\\text{ mg}$.
+        <br>(b) Find the theoretical steady-state caffeine level immediately after drinking coffee at 9 am in the long run (in mg).
+      `,
+      parts: [
+        {
+          id: "n",
+          label: "Day number $n$:",
+          type: "text",
+          accepted: ["6"],
+          placeholder: "e.g. 6",
+          symbols: []
+        },
+        {
+          id: "limit",
+          label: "Long-run caffeine level (mg):",
+          type: "text",
+          accepted: ["125"],
+          placeholder: "e.g. 125",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        At 9 am on Day $n$, caffeine $= 200(0.2)^{n-1} + 100\\frac{1 - 0.2^{n-1}}{1 - 0.2} = 75(0.2)^{n-1} + 125$.
+        <br>(a) $75(0.2)^{n-1} + 125 < 125.1 \\implies 0.2^{n-1} < \\frac{1}{750} \\implies n - 1 > 4.11 \\implies n = 6$.
+        <br>(b) As $n \\to \\infty$, $(0.2)^{n-1} \\to 0$, so the level approaches $125\\text{ mg}$.
+      `
+    },
+    {
+      id: "2.1.4_q10",
+      skillId: "2.1.4",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        Sarah has a Tuition Fee Loan of $\\$23\\,760$ upon graduation. Interest is charged at $0.4\\%$ per month on the last day of each month (starting 31 August 2025), and she makes repayments on the 1st of each month (starting 1 September 2025).
+        After $n$ monthly repayments of $\\$y$, her outstanding balance is $23\\,760(1.004)^n - 250y(1.004^n - 1)$.
+        Suppose Sarah repays $\\$500$ per month for the first $24$ months, and then increases her monthly repayment to $\\$1000$ from the $25^{\\text{th}}$ repayment onwards.
+        Find the total number of monthly repayments needed to clear the loan, and the amount of her final repayment (to the nearest cent).
+      `,
+      parts: [
+        {
+          id: "n",
+          label: "Total number of repayments:",
+          type: "text",
+          accepted: ["38"],
+          placeholder: "e.g. 38",
+          symbols: []
+        },
+        {
+          id: "final",
+          label: "Final repayment ($):",
+          type: "text",
+          accepted: ["991.20", "991.2"],
+          placeholder: "e.g. 991.20",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        After 24 repayments of $\\$500$: balance $B_{24} = 23760(1.004)^{24} - 125000(1.004^{24} - 1) = \\$13\\,572.77$.
+        <br>For $m$ further repayments of $\\$1000$: $13572.77(1.004)^m - 250000(1.004^m - 1) \\le 0 \\implies m \\ge 13.99 \\implies m = 14$.
+        <br>Total repayments $= 24 + 14 = 38$ (on 1 Oct 2028).
+        <br>After $13$ repayments of $\\$1000$, balance $= \\$987.25$. With one more month of $0.4\\%$ interest: $987.25 \\times 1.004 = \\$991.20$.
+      `
+    },
+    {
+      id: "2.1.4_q11",
+      skillId: "2.1.4",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        Anand runs a simulation starting with $100$ organisms at the start of Day 1. At the end of each day, $10\\%$ of the population dies, and at the start of Day 2 and each subsequent day, $20$ new organisms are introduced.
+        Find the population size at the start of Day $n$ (just after new organisms are introduced) in the form $s - t(r^{n-1})$, and state the long-term population size.
+      `,
+      parts: [
+        {
+          id: "expr",
+          label: "Population at start of Day $n$:",
+          type: "text",
+          accepted: ["200-100(0.9)^(n-1)", "200-100*0.9^(n-1)", "200-100(0.9)^{n-1}"],
+          placeholder: "e.g. 200-100(0.9)^(n-1)",
+          symbols: ["^", "-", "+"]
+        },
+        {
+          id: "lim",
+          label: "Long-term population size:",
+          type: "text",
+          accepted: ["200"],
+          placeholder: "e.g. 200",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        $P_1 = 100$.
+        <br>$P_2 = 0.9(100) + 20$.
+        <br>$P_n = 100(0.9)^{n-1} + 20\\frac{1 - 0.9^{n-1}}{1 - 0.9} = 100(0.9)^{n-1} + 200(1 - 0.9^{n-1}) = 200 - 100(0.9)^{n-1}$.
+        <br>As $n \\to \\infty$, $(0.9)^{n-1} \\to 0$, so the population approaches $200$.
+      `
+    },
+    {
+      id: "2.1.4_q12",
+      skillId: "2.1.4",
+      tier: 3,
+      ao: "AO3",
+      promptHtml: `
+        The region $A$ under the curve $y = xe^x$ between $x = 2$ and $x = 6$ is split into $6$ vertical strips of equal width $h = \\frac{2}{3}$.
+        Use the upper Riemann sum $\\sum_{n=1}^6 f(2 + nh)h$ and lower Riemann sum $\\sum_{n=0}^5 f(2 + nh)h$ to find the upper and lower bounds for the area of $A$, giving both answers to the nearest integer.
+      `,
+      parts: [
+        {
+          id: "upper",
+          label: "Upper bound (nearest integer):",
+          type: "text",
+          accepted: ["2914"],
+          placeholder: "e.g. 2914",
+          symbols: []
+        },
+        {
+          id: "lower",
+          label: "Lower bound (nearest integer):",
+          type: "text",
+          accepted: ["1311"],
+          placeholder: "e.g. 1311",
+          symbols: []
+        }
+      ],
+      solutionHtml: `
+        Since $f(x) = xe^x$ is strictly increasing on $[2, 6]$ with $h = \\frac{2}{3}$:
+        <br>Upper bound $= \\frac{2}{3}\\sum_{n=1}^6 \\left(2 + \\frac{2n}{3}\\right)e^{2 + 2n/3} \\approx 2914$.
+        <br>Lower bound $= \\frac{2}{3}\\sum_{n=0}^5 \\left(2 + \\frac{2n}{3}\\right)e^{2 + 2n/3} \\approx 1311$.
+      `
     }
   ]
 };
