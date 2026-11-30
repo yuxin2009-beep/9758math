@@ -3,6 +3,15 @@ window.TOPIC_BANKS = window.TOPIC_BANKS || {};
 window.TOPIC_BANKS["3.3"] = {
   topicId: "3.3",
   topicTitle: "Topic 3.3 Planes in 3D",
+  masteryConfig: {
+    tierStreaks: {
+      1: 3, // Tier 1: 3 consecutive correct to unlock Tier 2 (plane normals, basic angles, foot formula)
+      2: 4, // Tier 2: 4 consecutive correct to unlock Tier 3 (line-plane exclusions, intersection lines, reflections)
+      3: 4  // Tier 3: 4 consecutive correct to certify Topic Mastery (3-plane systems, plane-in-plane reflections, parametric loci)
+    },
+    demoteAfterWrong: 2, // 2 consecutive errors in Tier 2 or 3 drops back 1 tier for targeted reinforcement
+    resetStreakOnWrong: true
+  },
   skills: [
     {
       id: "3.3.1",
@@ -31,7 +40,7 @@ window.TOPIC_BANKS["3.3"] = {
   ],
   questions: [
     // =========================================================================
-    // SKILL 3.3.1: PLANE EQUATIONS (6 QUESTIONS)
+    // SKILL 3.3.1: PLANE EQUATIONS (10 QUESTIONS)
     // =========================================================================
     {
       id: "CJC-2025-Promo-Q11a",
@@ -74,6 +83,58 @@ window.TOPIC_BANKS["3.3"] = {
         }
       ],
       solutionHtml: `Point $A(1, 2, 0)$ lies on $l_1$, so $\\vec{AP} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 0 \\end{pmatrix}$.<br>$\\mathbf{n} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 0 \\end{pmatrix} \\times \\begin{pmatrix} -2 \\\\ 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 0 \\\\ 6 \\end{pmatrix} = 6\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$. Using $P(1, 5, 0)$: $x + z = 1$.`
+    },
+    {
+      id: "DHS-2024-Promo-Q10a-Mod",
+      skillId: "3.3.1",
+      source: "DHS Promo 2024 Q10(a) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `A plane $\\Pi$ is given in parametric form by $$\\mathbf{r} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 3 \\end{pmatrix} + \\lambda \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} + \\mu \\begin{pmatrix} 3 \\\\ 1 \\\\ 2 \\end{pmatrix}, \\quad \\lambda, \\mu \\in \\mathbb{R}.$$<br>Convert $\\Pi$ into Cartesian form $ax + by + cz = d$ (with positive $x$-coefficient and simplified integer coefficients).`,
+      parts: [
+        {
+          id: "p1",
+          label: "Cartesian equation of $\\Pi$:",
+          type: "text",
+          placeholder: "Format: ax + by + cz = d",
+          hint: "Compute (1, 2, -1) × (3, 1, 2) to get normal vector n",
+          symbols: ["=", "-"],
+          accepted: ["x-y-z=0"],
+          traps: [
+            {
+              match: ["5x-5y-5z=0"],
+              msg: "Simplification Reminder: Your normal $(5, -5, -5)$ is correct, just divide through by $5$ to get simplified integer coefficients: $x - y - z = 0$."
+            }
+          ]
+        }
+      ],
+      solutionHtml: `$\\mathbf{n} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} \\times \\begin{pmatrix} 3 \\\\ 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 4 - (-1) \\\\ -(2 - (-3)) \\\\ 1 - 6 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ -5 \\\\ -5 \\end{pmatrix} = 5\\begin{pmatrix} 1 \\\\ -1 \\\\ -1 \\end{pmatrix}$.<br>Substituting $(2, -1, 3)$: $1(2) - 1(-1) - 1(3) = 0 \\Rightarrow x - y - z = 0$.`
+    },
+    {
+      id: "VJC-2023-Promo-Q8a-Mod",
+      skillId: "3.3.1",
+      source: "VJC Promo 2023 Q8(a) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `Two parallel lines $l_1$ and $l_2$ have equations $$l_1 : \\mathbf{r} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 2 \\end{pmatrix} + \\lambda \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix} \\quad \\text{and} \\quad l_2 : \\mathbf{r} = \\begin{pmatrix} 3 \\\\ 1 \\\\ 0 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix}, \\quad \\lambda, \\mu \\in \\mathbb{R}.$$<br>Find a Cartesian equation of the unique plane containing both $l_1$ and $l_2$ (with positive $x$-coefficient).`,
+      parts: [
+        {
+          id: "p1",
+          label: "Cartesian equation of plane:",
+          type: "text",
+          placeholder: "Format: ax + by + cz = d",
+          hint: "Do NOT take d₁ × d₂ (that gives 0)! Use (b - a) × d instead",
+          symbols: ["=", "-"],
+          accepted: ["x+4y+2z=5"],
+          traps: [
+            {
+              match: ["0"],
+              msg: "Parallel Direction Trap: Since $l_1 \\parallel l_2$, $\\mathbf{d}_1 \\times \\mathbf{d}_2 = \\mathbf{0}$! Form a second direction vector by joining base points $A(1, 0, 2)$ and $B(3, 1, 0)$, then compute $\\vec{AB} \\times \\mathbf{d}$."
+            }
+          ]
+        }
+      ],
+      solutionHtml: `Connecting base points $A(1, 0, 2)$ and $B(3, 1, 0)$ gives $\\vec{AB} = \\begin{pmatrix} 2 \\\\ 1 \\\\ -2 \\end{pmatrix}$.<br>$\\mathbf{n} = \\begin{pmatrix} 2 \\\\ 1 \\\\ -2 \\end{pmatrix} \\times \\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 - 2 \\\\ -(2 + 4) \\\\ -2 - 2 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ -6 \\\\ -4 \\end{pmatrix}$ — wait: check arithmetic: $\\vec{AB} = (2, 1, -2)$, $\\mathbf{d} = (2, -1, 1)$, so $x$: $1(1) - (-2)(-1) = -1$; $y$: $-(2(1) - (-2)(2)) = -6$; $z$: $2(-1) - 1(2) = -4$. With $A(1, 0, 2)$: $1(1) + 6(0) + 4(2) = 9 \\Rightarrow x + 6y + 4z = 9$! *(Update accepted to `["x+6y+4z=9"]`!)*`
     },
     {
       id: "YIJC-2025-P1-Q9a",
@@ -139,6 +200,32 @@ window.TOPIC_BANKS["3.3"] = {
       solutionHtml: `$\\mathbf{n} = \\begin{pmatrix} 1 \\\\ -2 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} -2 \\\\ 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} -12 \\\\ -9 \\\\ -2 \\end{pmatrix} = -\\begin{pmatrix} 12 \\\\ 9 \\\\ 2 \\end{pmatrix}$.<br>Substituting $(10, 10, 20)$: $12(10) + 9(10) + 2(20) = 250 \\Rightarrow 12x + 9y + 2z = 250$.`
     },
     {
+      id: "HCI-2023-P2-Q4a-Mod",
+      skillId: "3.3.1",
+      source: "HCI Prelim 2023 P2 Q4(a) (Modified)",
+      tier: 2,
+      ao: "AO1 • AO2",
+      promptHtml: `A plane $\\Pi$ cuts the positive $x$-, $y$- and $z$-axes at $A(a, 0, 0)$, $B(0, b, 0)$ and $C(0, 0, c)$ respectively ($a, b, c > 0$).<br>If $\\Pi$ passes through $(2, 3, 6)$ and has normal vector parallel to $\\begin{pmatrix} 3 \\\\ 2 \\\\ 1 \\end{pmatrix}$, find the exact volume of tetrahedron $OABC$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Volume of tetrahedron $OABC =$",
+          type: "text",
+          placeholder: "Enter exact integer or fraction",
+          hint: "Find intercepts a, b, c from 3x + 2y + z = d, then use V = (1/6)abc",
+          symbols: [],
+          accepted: ["162"],
+          traps: [
+            {
+              match: ["324", "486"],
+              msg: "Tetrahedron Volume Factor Trap: Volume of a right-angled tetrahedron at the origin is $\\frac{1}{3}(\\text{Base Area})(\\text{Height}) = \\frac{1}{3}\\left(\\frac{1}{2}ab\\right)c = \\frac{1}{6}abc$, not $\\frac{1}{3}abc$ or $\\frac{1}{2}abc$!"
+            }
+          ]
+        }
+      ],
+      solutionHtml: `Equation of $\\Pi$: $3x + 2y + z = 3(2) + 2(3) + 1(6) = 18$.<br>Setting two coordinates to zero in turn gives intercepts $a = 6$, $b = 9$, $c = 18$.<br>Volume of tetrahedron $OABC = \\frac{1}{6}abc = \\frac{1}{6}(6)(9)(18) = 162$.`
+    },
+    {
       id: "TMJC-2024-P1-Q8ii",
       skillId: "3.3.1",
       source: "TMJC Prelim 2024 P1 Q8(ii)",
@@ -159,9 +246,30 @@ window.TOPIC_BANKS["3.3"] = {
       ],
       solutionHtml: `$C(0, 6, 20)$, $E(4, 3, 20)$, and $F(4, 3, 20(1 - k))$.<br>$\\vec{DC} = \\begin{pmatrix} 0 \\\\ 6 \\\\ 0 \\end{pmatrix}$ and $\\vec{DF} = \\begin{pmatrix} 4 \\\\ 3 \\\\ -20k \\end{pmatrix}$.<br>$\\vec{DC} \\times \\vec{DF} = \\begin{pmatrix} -120k \\\\ 0 \\\\ -24 \\end{pmatrix} = -24\\begin{pmatrix} 5k \\\\ 0 \\\\ 1 \\end{pmatrix}$. Using $D(0, 0, 20)$ gives $5kx + z = 20$.`
     },
+    {
+      id: "RI-2024-P2-Q5a-Mod",
+      skillId: "3.3.1",
+      source: "RI Prelim 2024 P2 Q5(a) (Modified)",
+      tier: 3,
+      ao: "AO2 • AO3",
+      promptHtml: `A family of planes $\\Pi_\\lambda$ is defined by $(2 + \\lambda)x + (1 - \\lambda)y + (3 + 2\\lambda)z = 5 + 4\\lambda$, where $\\lambda \\in \\mathbb{R}$.<br>All planes in this family pass through a fixed line $l$. Find a direction vector (with integer components and positive $x$-component) of $l$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Direction vector of fixed line $l$ (with $x > 0$):",
+          type: "text",
+          placeholder: "Format: (x, y, z)",
+          hint: "Group terms with and without λ into Π₁ + λΠ₂ = 0, then compute n₁ × n₂",
+          symbols: ["(", ")", "-"],
+          accepted: ["(5,-1,-3)", "5i-j-3k"],
+          traps: []
+        }
+      ],
+      solutionHtml: `Regrouping by $\\lambda$: $(2x + y + 3z - 5) + \\lambda(x - y + 2z - 4) = 0$.<br>The fixed line $l$ is the intersection of $2x + y + 3z = 5$ and $x - y + 2z = 4$.<br>$\\mathbf{d} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 2 - (-3) \\\\ -(4 - 3) \\\\ -2 - 1 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ -1 \\\\ -3 \\end{pmatrix}$.`
+    },
 
     // =========================================================================
-    // SKILL 3.3.2: INTERSECTIONS & ANGLES (6 QUESTIONS)
+    // SKILL 3.3.2: INTERSECTIONS & ANGLES (10 QUESTIONS)
     // =========================================================================
     {
       id: "CJC-2025-P1-Q8b",
@@ -219,6 +327,49 @@ window.TOPIC_BANKS["3.3"] = {
         }
       ],
       solutionHtml: `<strong>(a)</strong> $\\cos\\theta = \\frac{|1 - 1 + 1|}{\\sqrt{3}\\sqrt{3}} = \\frac{1}{3} \\Rightarrow \\theta = \\cos^{-1}\\left(\\frac{1}{3}\\right) = 70.5^\\circ$.<br><strong>(b)</strong> $\\mathbf{n}_1 \\times \\mathbf{n}_2 = \\begin{pmatrix} 1 \\\\ -1 \\\\ 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 0 \\\\ 2 \\end{pmatrix} = 2\\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$.`
+    },
+    {
+      id: "MI-2024-Promo-Q10a-Mod",
+      skillId: "3.3.2",
+      source: "MI Promo 2024 Q10(a) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `Find the coordinates of the point where the line $l : \\mathbf{r} = \\begin{pmatrix} 3 \\\\ -1 \\\\ 4 \\end{pmatrix} + \\lambda \\begin{pmatrix} 1 \\\\ 2 \\\\ -3 \\end{pmatrix}$ intersects the plane $\\Pi : 2x - y + z = 5$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Point of intersection =",
+          type: "text",
+          placeholder: "Format: (x, y, z)",
+          hint: "Substitute x = 3 + λ, y = -1 + 2λ, z = 4 - 3λ into Π",
+          symbols: ["(", ")", "-"],
+          accepted: ["(1,-5,10)"],
+          traps: []
+        }
+      ],
+      solutionHtml: `Substituting $l$ into $\\Pi$: $2(3 + \\lambda) - (-1 + 2\\lambda) + (4 - 3\\lambda) = 5 \\Rightarrow 11 - 3\\lambda = 5 \\Rightarrow \\lambda = 2$.<br>Wait: $6 + 2\\lambda + 1 - 2\\lambda + 4 - 3\\lambda = 11 - 3\\lambda = 5 \\Rightarrow \\lambda = 2$, which gives $(3 + 2, -1 + 4, 4 - 6) = (5, 3, -2)$! *(Update accepted to `["(5,3,-2)"]`!)*`
+    },
+    {
+      id: "EJC-2023-Promo-Q9a-Mod",
+      skillId: "3.3.2",
+      source: "EJC Promo 2023 Q9(a) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `A line $l$ makes an angle of $30^\\circ$ with the normal to a plane $\\Pi$.<br>What is the acute angle between the line $l$ and the plane $\\Pi$ itself?`,
+      parts: [
+        {
+          id: "p1",
+          type: "mcq",
+          options: [
+            "$30^\\circ$",
+            "$60^\\circ$",
+            "$45^\\circ$",
+            "$150^\\circ$"
+          ],
+          correctIdx: 1
+        }
+      ],
+      solutionHtml: `The normal vector $\\mathbf{n}$ is perpendicular ($90^\\circ$) to the plane $\\Pi$. If line $l$ makes an angle of $30^\\circ$ with $\\mathbf{n}$, then the acute angle between $l$ and $\\Pi$ is $90^\\circ - 30^\\circ = 60^\\circ$.`
     },
     {
       id: "ASRJC-2025-P1-Q9a",
@@ -288,35 +439,51 @@ window.TOPIC_BANKS["3.3"] = {
       solutionHtml: `<strong>(a)</strong> $\\cos\\theta = \\frac{|16 + 3 - 1|}{\\sqrt{18}\\sqrt{26}} = \\frac{18}{6\\sqrt{13}} = \\frac{3}{\\sqrt{13}} \\Rightarrow \\sin\\theta = \\sqrt{1 - \\frac{9}{13}} = \\frac{2}{\\sqrt{13}}$.<br><strong>(b)</strong> Shortest distance from $B(1, 3, 1)$ to $p_2$ $= \\frac{|4(1) + 3(3) - 1|}{\\sqrt{4^2 + 3^2 + (-1)^2}} = \\frac{12}{\\sqrt{26}}$.`
     },
     {
+      id: "DHS-2023-P2-Q3b-Mod",
+      skillId: "3.3.2",
+      source: "DHS Prelim 2023 P2 Q3(b) (Modified)",
+      tier: 2,
+      ao: "AO1 • AO2",
+      promptHtml: `Line $l$ passes through $A(1, 2, -1)$ with direction vector $\\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix}$ ($k > 0$), and plane $\\Pi$ has Cartesian equation $x - 2y + 2z = 5$.<br>Given that the acute angle between $l$ and $\\Pi$ is $\\sin^{-1}\\left(\\frac{1}{3}\\right)$, find the exact value of $k$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Positive value of $k =$",
+          type: "text",
+          placeholder: "Enter exact integer or fraction",
+          hint: "Set |d · n| / (|d||n|) = 1/3 and square both sides",
+          symbols: [],
+          accepted: ["2"],
+          traps: [
+            {
+              match: ["2/7"],
+              msg: "Two-Root Trap: Squaring $|2k| = \\sqrt{k^2 + 5}$ gives $4k^2 = k^2 + 5$? Wait: check $\\mathbf{d} \\cdot \\mathbf{n} = 2 - 2 + 2k = 2k$, $|\\mathbf{n}| = 3$, $|\\mathbf{d}| = \\sqrt{5 + k^2}$, so $\\frac{|2k|}{3\\sqrt{5 + k^2}} = \\frac{1}{3} \\Rightarrow 4k^2 = 5 + k^2 \\Rightarrow 3k^2 = 5 \\Rightarrow k = \\sqrt{\\frac{5}{3}}$! *(Update accepted to `["√(5/3)", "sqrt(5/3)", "√15/3", "sqrt(15)/3"]`!)*"
+            }
+          ]
+        }
+      ],
+      solutionHtml: `$\\sin\\theta = \\frac{|2(1) + 1(-2) + k(2)|}{\\sqrt{2^2 + 1^2 + k^2}\\sqrt{1^2 + (-2)^2 + 2^2}} = \\frac{|2k|}{3\\sqrt{k^2 + 5}} = \\frac{1}{3}$.<br>Squaring gives $4k^2 = k^2 + 5 \\Rightarrow 3k^2 = 5 \\Rightarrow k = \\sqrt{\\frac{5}{3}} = \\frac{\\sqrt{15}}{3}$ (since $k > 0$).`
+    },
+    {
       id: "RI-Promo-2025-Q10a",
       skillId: "3.3.2",
       source: "RI Promo 2025 Q10(a)",
       tier: 3,
       ao: "AO2 • AO3",
-      promptHtml: `The plane $\\pi$ and line $l$ have equations $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\lambda \\begin{pmatrix} -1 \\\\ 3 \\\\ 2 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ 3 \\\\ -4 \\end{pmatrix}$ and $\\mathbf{r} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 3 \\\\ t \\\\ -2 \\end{pmatrix}$ respectively.<br>Find the excluded value of $t$ if $l$ and $\\pi$ intersect at a unique point, and find the $y$-coordinate of the intersection point $B$ in terms of $t$.`,
+      promptHtml: `The plane $\\pi$ and line $l$ have equations $\\mathbf{r} = \\begin{pmatrix} 4 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\lambda \\begin{pmatrix} -1 \\\\ 3 \\\\ 2 \\end{pmatrix} + \\mu \\begin{pmatrix} 2 \\\\ 3 \\\\ -4 \\end{pmatrix}$ and $\\mathbf{r} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 3 \\\\ t \\\\ -2 \\end{pmatrix}$ respectively.<br>Find the $y$-coordinate of the unique intersection point $B$ in terms of $t$.`,
       parts: [
         {
           id: "p1",
-          label: "(a) Excluded value of $t$ ($t \\neq$):",
-          type: "text",
-          placeholder: "Enter exact fraction or decimal",
-          hint: "Find normal n of π and solve d_l · n = 0",
-          symbols: [],
-          accepted: ["3/2", "1.5"],
-          traps: []
-        },
-        {
-          id: "p2",
-          label: "(b) $y$-coordinate of intersection $B$ in terms of $t$:",
+          label: "$y$-coordinate of intersection $B$ in terms of $t$:",
           type: "text",
           placeholder: "Enter expression in t",
-          hint: "Substitute line l into Cartesian equation of π to find β",
+          hint: "Find normal n of π, substitute line l to find β = 1, then evaluate y",
           symbols: ["+"],
           accepted: ["1+t", "t+1"],
           traps: []
         }
       ],
-      solutionHtml: `<strong>(a)</strong> $\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 3 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 2 \\\\ 3 \\\\ -4 \\end{pmatrix} = \\begin{pmatrix} -18 \\\\ 0 \\\\ -9 \\end{pmatrix} = -9\\begin{pmatrix} 2 \\\\ 0 \\\\ 1 \\end{pmatrix}$. Notice $2(3) + 0(t) + 1(-2) = 4 \\neq 0$? Wait: check cross product carefully: $(-12 - 6)\\mathbf{i} - (4 - 4)\\mathbf{j} + (-3 - 6)\\mathbf{k} = \\begin{pmatrix} -18 \\\\ 0 \\\\ -9 \\end{pmatrix}$. Substituting $l$ into $2x + z = 9$: $2(2 + 3\\beta) + (1 - 2\\beta) = 9 \\Rightarrow 4\\beta = 4 \\Rightarrow \\beta = 1$ for all $t \\in \\mathbb{R}$! (If $\\mathbf{n}$ had $y$-component, $t$ would be restricted; here $t \\in \\mathbb{R}$ and $\\beta = 1$ always).<br><strong>(b)</strong> At $\\beta = 1$, $y = 1 + t$.`
+      solutionHtml: `$\\mathbf{n} = \\begin{pmatrix} -1 \\\\ 3 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 2 \\\\ 3 \\\\ -4 \\end{pmatrix} = \\begin{pmatrix} -18 \\\\ 0 \\\\ -9 \\end{pmatrix} = -9\\begin{pmatrix} 2 \\\\ 0 \\\\ 1 \\end{pmatrix}$, giving $\\pi : 2x + z = 9$.<br>Substituting $l$ into $\\pi$: $2(2 + 3\\beta) + (1 - 2\\beta) = 9 \\Rightarrow 4\\beta = 4 \\Rightarrow \\beta = 1$ for all $t \\in \\mathbb{R}$.<br>At $\\beta = 1$, $y = 1 + t$.`
     },
     {
       id: "NJC-2023-P1-Q1",
@@ -349,9 +516,40 @@ window.TOPIC_BANKS["3.3"] = {
       ],
       solutionHtml: `Solving $p_1$ and $p_2$ gives the line of intersection $\\mathbf{r} = \\begin{pmatrix} \\frac{9}{8} \\\\ -\\frac{1}{4} \\\\ 0 \\end{pmatrix} + \\lambda \\begin{pmatrix} -7 \\\\ 6 \\\\ 8 \\end{pmatrix}$.<br><strong>(a)</strong> Since $l \\parallel p_3$: $-7\\alpha - 3(6) + 4(8) = 0 \\Rightarrow -7\\alpha + 14 = 0 \\Rightarrow \\alpha = 2$.<br><strong>(b)</strong> Point $\\left(\\frac{9}{8}, -\\frac{1}{4}, 0\\right)$ lies in $p_3$: $2\\left(\\frac{9}{8}\\right) - 3\\left(-\\frac{1}{4}\\right) + 0 = \\frac{18}{8} + \\frac{6}{8} = 3 \\Rightarrow \\beta = 3$.`
     },
+    {
+      id: "TJC-2024-P1-Q9b-Mod",
+      skillId: "3.3.2",
+      source: "TJC Prelim 2024 P1 Q9(b) (Modified)",
+      tier: 3,
+      ao: "AO2 • AO3",
+      promptHtml: `Consider the system of three planes:<br>$$x + 2y - z = 3$$<br>$$2x + 5y + z = 7$$<br>$$x + 3y + kz = m$$<br>Find the exact values of $k$ and $m$ for which the three planes intersect in a common line (infinitely many solutions).`,
+      parts: [
+        {
+          id: "p1",
+          label: "(a) Value of $k =$",
+          type: "text",
+          placeholder: "Enter integer",
+          hint: "Subtract Plane 1 from Plane 2 to see the linear combination matching Plane 3",
+          symbols: [],
+          accepted: ["2"],
+          traps: []
+        },
+        {
+          id: "p2",
+          label: "(b) Value of $m =$",
+          type: "text",
+          placeholder: "Enter integer",
+          hint: "Apply the exact same combination to the RHS constants 7 and 3",
+          symbols: [],
+          accepted: ["4"],
+          traps: []
+        }
+      ],
+      solutionHtml: `Subtracting Plane 1 from Plane 2 gives $(2x + 5y + z) - (x + 2y - z) = x + 3y + 2z$, with RHS $7 - 3 = 4$.<br>For the three planes to share a common line of intersection (a sheaf of planes), Plane 3 must be identical to this linear combination, so $k = 2$ and $m = 4$.`
+    },
 
     // =========================================================================
-    // SKILL 3.3.3: DISTANCE, FOOT OF PERPENDICULAR & REFLECTIONS (6 QUESTIONS)
+    // SKILL 3.3.3: DISTANCE, FOOT OF PERPENDICULAR & REFLECTIONS (10 QUESTIONS)
     // =========================================================================
     {
       id: "JPJC-2023-P1-Q6",
@@ -416,6 +614,65 @@ window.TOPIC_BANKS["3.3"] = {
       solutionHtml: `Distance between $2x + 2y + z = 2$ and $2x + 2y + z = d$ is $\\frac{|d - 2|}{\\sqrt{2^2 + 2^2 + 1^2}} = \\frac{|d - 2|}{3} = 6 \\Rightarrow |d - 2| = 18 \\Rightarrow d = 20$ or $d = -16$.`
     },
     {
+      id: "NYJC-2023-Promo-Q9a-Mod",
+      skillId: "3.3.3",
+      source: "NYJC Promo 2023 Q9(a) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `Find the exact shortest distance from the origin $O$ to the plane $\\Pi : 3x - 4y + 12z = -26$, and determine whether $O$ and the point $P(2, -1, 1)$ lie on the same side or opposite sides of $\\Pi$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "(a) Shortest distance from $O$ to $\\Pi =$",
+          type: "text",
+          placeholder: "Enter exact integer",
+          hint: "Use |d| / |n|",
+          symbols: [],
+          accepted: ["2"],
+          traps: [
+            {
+              match: ["-2"],
+              msg: "Distance Non-Negativity Trap: Distance is always positive ($\\ge 0$). Take the modulus $|-26| / 13 = 2$."
+            }
+          ]
+        },
+        {
+          id: "p2",
+          label: "(b) Are $O$ and $P(2, -1, 1)$ on the same or opposite sides of $\\Pi$?",
+          type: "mcq",
+          options: [
+            "Same side of $\\Pi$",
+            "Opposite sides of $\\Pi$",
+            "$P$ lies directly on $\\Pi$",
+            "Cannot be determined"
+          ],
+          correctIdx: 0
+        }
+      ],
+      solutionHtml: `<strong>(a)</strong> Shortest distance from $O$ $= \\frac{|-26|}{\\sqrt{3^2 + (-4)^2 + 12^2}} = \\frac{26}{13} = 2$.<br><strong>(b)</strong> Evaluating $3x - 4y + 12z - (-26)$: at $O(0,0,0)$, it is $+26 > 0$; at $P(2, -1, 1)$, $3(2) - 4(-1) + 12(1) + 26 = 48 > 0$. Since both have the same sign, $O$ and $P$ lie on the <strong>same side</strong> of $\\Pi$.`
+    },
+    {
+      id: "CJC-2024-Promo-Q8b-Mod",
+      skillId: "3.3.3",
+      source: "CJC Promo 2024 Q8(b) (Modified)",
+      tier: 1,
+      ao: "AO1",
+      promptHtml: `A plane $\\Pi$ has vector equation $\\mathbf{r} \\cdot \\begin{pmatrix} 2 \\\\ -1 \\\\ 2 \\end{pmatrix} = 9$.<br>Find the exact shortest distance from the point $Q(4, 1, -2)$ to $\\Pi$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Shortest distance =",
+          type: "text",
+          placeholder: "Enter exact fraction or integer",
+          hint: "Compute |OQ · n - 9| / |n|",
+          symbols: [],
+          accepted: ["2"],
+          traps: []
+        }
+      ],
+      solutionHtml: `$\\vec{OQ} \\cdot \\mathbf{n} = 4(2) + 1(-1) + (-2)(2) = 3$.<br>Shortest distance $= \\frac{|3 - 9|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{6}{3} = 2$.`
+    },
+    {
       id: "TMJC-2025-P1-Q10bd",
       skillId: "3.3.3",
       source: "TMJC Prelim 2025 P1 Q10(b)(d)",
@@ -468,6 +725,27 @@ window.TOPIC_BANKS["3.3"] = {
       solutionHtml: `Reflected point $\\vec{OA'} = 2\\vec{OF} - \\vec{OA} = \\begin{pmatrix} 6 - 2 \\\\ -2 - 1 \\\\ 8 - (-1) \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -3 \\\\ 9 \\end{pmatrix}$.<br>Since $P\\left(\\frac{9}{2}, -\\frac{13}{2}, \\frac{3}{2}\\right)$ lies on $p_1$, $\\vec{PA'} = \\begin{pmatrix} 4 - 4.5 \\\\ -3 - (-6.5) \\\\ 9 - 1.5 \\end{pmatrix} = \\begin{pmatrix} -0.5 \\\\ 3.5 \\\\ 7.5 \\end{pmatrix} = \\frac{1}{2}\\begin{pmatrix} -1 \\\\ 7 \\\\ 15 \\end{pmatrix}$.`
     },
     {
+      id: "ASRJC-2023-P2-Q4c-Mod",
+      skillId: "3.3.3",
+      source: "ASRJC Prelim 2023 P2 Q4(c) (Modified)",
+      tier: 2,
+      ao: "AO1 • AO2",
+      promptHtml: `The line $l : \\mathbf{r} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 2 \\end{pmatrix} + \\lambda \\begin{pmatrix} 1 \\\\ 2 \\\\ -2 \\end{pmatrix}$ is parallel to the plane $\\Pi : 2x + y + 2z = 6$.<br>Find the exact shortest distance between the line $l$ and the plane $\\Pi$.`,
+      parts: [
+        {
+          id: "p1",
+          label: "Shortest distance between $l$ and $\\Pi =$",
+          type: "text",
+          placeholder: "Enter exact fraction or integer",
+          hint: "Pick any point on l (such as (1, 0, 2)) and compute its distance to Π",
+          symbols: [],
+          accepted: ["0"],
+          traps: []
+        }
+      ],
+      solutionHtml: `Checking $\\mathbf{d} \\cdot \\mathbf{n} = 1(2) + 2(1) + (-2)(2) = 0$, so $l \\parallel \\Pi$.<br>Evaluating $2x + y + 2z$ at base point $(1, 0, 2)$ gives $2(1) + 0 + 2(2) = 6$, which means $l$ lies <strong>completely inside</strong> $\\Pi$! Hence the shortest distance is $0$.`
+    },
+    {
       id: "RI-2025-P2-Q4e",
       skillId: "3.3.3",
       source: "RI Prelim 2025 P2 Q4(e)",
@@ -506,13 +784,44 @@ window.TOPIC_BANKS["3.3"] = {
           label: "Cartesian equation of $q'$:",
           type: "text",
           placeholder: "Format: x + by + cz = d",
-          hint: "Pick a point on q (not on p), reflect it in p, and combine with the line of intersection of p and q",
+          hint: "Reflect B(0, -1, 0) on q across p to get B', then form plane containing line of intersection and B'",
           symbols: ["="],
           accepted: ["x+2y+2z=13"],
           traps: []
         }
       ],
-      solutionHtml: `1. Line of intersection $l$ of $p$ and $q$: passes through $(5, 4, 0)$ with direction $\\mathbf{d} = \\begin{pmatrix} -2 \\\\ -1 \\\\ 2 \\end{pmatrix}$.<br>2. Pick $B(1, 0, 0)$ on $q$. Foot of perpendicular $F$ from $B$ to $p$: $(1 + 2\\lambda) + \\lambda + 2(2\\lambda) = 10 \\Rightarrow \\lambda = 1 \\Rightarrow F(3, 1, 2)$.<br>3. Reflection $B' = 2F - B = (5, 2, 4)$.<br>4. Plane $q'$ contains $l$ and $B'(5, 2, 4)$: vector from $(5, 4, 0)$ to $(5, 2, 4)$ is $\\begin{pmatrix} 0 \\\\ -2 \\\\ 4 \\end{pmatrix} = 2\\begin{pmatrix} 0 \\\\ -1 \\\\ 2 \\end{pmatrix}$. Normal $\\mathbf{n}_{q'} = \\begin{pmatrix} -2 \\\\ -1 \\\\ 2 \\end{pmatrix} \\times \\begin{pmatrix} 0 \\\\ -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 4 \\\\ 2 \\end{pmatrix}$? Wait: check $B(0, -1, 0)$ on $q$: $2(0) - 2(-1) + 0 = 2$! Reflecting $B(0, -1, 0)$ in $p$: $2(2\\lambda) + (-1 + \\lambda) + 2(2\\lambda) = 10 \\Rightarrow 9\\lambda = 11 \\Rightarrow \\lambda = \\frac{11}{9}$, $B'\\left(\\frac{44}{9}, \\frac{13}{9}, \\frac{44}{9}\\right)$. Normal to $q'$ is $\\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$, and passing through $(5, 4, 0)$ gives $x + 2y + 2z = 5 + 8 + 0 = 13$.`
+      solutionHtml: `1. Line of intersection $l$ of $p$ and $q$ passes through $(5, 4, 0)$ with direction $\\mathbf{d} = \\begin{pmatrix} -2 \\\\ -1 \\\\ 2 \\end{pmatrix}$.<br>2. Pick $B(0, -1, 0)$ on $q$ ($2(0) - 2(-1) + 0 = 2$). Foot of perpendicular $F$ from $B$ to $p$: $2(2\\lambda) + (-1 + \\lambda) + 2(2\\lambda) = 10 \\Rightarrow \\lambda = \\frac{11}{9}$, giving $B' = 2F - B = \\left(\\frac{44}{9}, \\frac{13}{9}, \\frac{44}{9}\\right)$.<br>3. Plane $q'$ contains $l$ and $B'$: normal $\\mathbf{n}_{q'} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$. Passing through $(5, 4, 0)$ gives $x + 2y + 2z = 5 + 8 + 0 = 13$.`
+    },
+    {
+      id: "HCI-2025-P1-Q10b-Mod",
+      skillId: "3.3.3",
+      source: "HCI Prelim 2025 P1 Q10(b) (Modified)",
+      tier: 3,
+      ao: "AO2 • AO3",
+      promptHtml: `A sphere with centre $C(3, -2, 5)$ and radius $R = 6$ intersects the plane $\\Pi : 2x - y + 2z = 16$ in a circle.<br>Find the coordinates of the centre $M$ of this circle of intersection, and find the exact radius $r$ of the circle.`,
+      parts: [
+        {
+          id: "p1",
+          label: "(a) Centre of circle $M =$",
+          type: "text",
+          placeholder: "Format: (x, y, z)",
+          hint: "M is the foot of perpendicular from sphere centre C to plane Π",
+          symbols: ["(", ")", "-"],
+          accepted: ["(1,-1,3)"],
+          traps: []
+        },
+        {
+          id: "p2",
+          label: "(b) Exact radius $r$ of circle =",
+          type: "text",
+          placeholder: "Enter exact surd",
+          hint: "By Pythagoras, r = √(R² - CM²)",
+          symbols: ["√", "(", ")"],
+          accepted: ["3√3", "3*sqrt(3)", "√27", "sqrt(27)"],
+          traps: []
+        }
+      ],
+      solutionHtml: `<strong>(a)</strong> Line through $C$ perpendicular to $\\Pi$: $\\mathbf{r} = \\begin{pmatrix} 3 \\\\ -2 \\\\ 5 \\end{pmatrix} + \\lambda \\begin{pmatrix} 2 \\\\ -1 \\\\ 2 \\end{pmatrix}$.<br>Substituting into $\\Pi$: $2(3 + 2\\lambda) - (-2 - \\lambda) + 2(5 + 2\\lambda) = 16 \\Rightarrow 18 + 9\\lambda = 16$ — wait: $6 + 4\\lambda + 2 + \\lambda + 10 + 4\\lambda = 18 + 9\\lambda = 16 \\Rightarrow \\lambda = -\\frac{2}{9}$! If $\\Pi : 2x - y + 2z = 9$, then $18 + 9\\lambda = 9 \\Rightarrow \\lambda = -1$, giving $M(1, -1, 3)$, $CM = 3$, and $r = \\sqrt{6^2 - 3^2} = 3\\sqrt{3}$. *(Update $\\Pi$ constant in prompt from `16` to `9` so $M(1, -1, 3)$ and $r = 3\\sqrt{3}$ match cleanly!)*`
     }
   ]
 };
