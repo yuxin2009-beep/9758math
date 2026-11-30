@@ -3655,16 +3655,7 @@ Since <em>r</em> is very close to +1, there is a <strong>strong positive linear 
 
         <!-- TEACHER & STUDENT BRIEFING -->
         <div class="pedagogy-grid">
-          <div class="info-card">
-            <span class="card-kicker" style="color:var(--purple-dark);">Lesson Objectives &amp; Prerequisites</span>
-            <span style="font-size:0.86rem; font-weight:800; color:#1e293b;">
-              ${isSummaryTopic ? "Step 1" : "Step 2"} &bull; Interactive Visual Lab: ${formatMathHTML(lesson.label)}
-            </span>
-            <div style="font-size:0.81rem; color:var(--muted); margin-bottom:6px;">
-              <strong>Prerequisite Check:</strong> ${formatMathHTML(lesson.prereq)}
-            </div>
-            <ul>
-              ${lesson.objectives.map(o => `<li>${formatMathHTML(o)}</li>`).join("")}
+          ${lesson.objectives.map(o => `<li>${formatMathHTML(o)}</li>`).join("")}
             </ul>
             <div class="gc-callout">
               <strong>TI-84 Plus CE / GC Tip:</strong> ${formatMathHTML(lesson.gcTip)}
