@@ -497,7 +497,7 @@
         </div>
         <div class="guide-step">
           <strong>2. Dynamic Tier Promotion</strong>
-          Get <strong>2 consecutive answers</strong> right to advance from Tier 1 (Foundation) &rarr; Tier 2 (Standard) &rarr; Tier 3 (Exam Synthesis).
+          Get <strong id="guideStreakRequirement">3 consecutive answers</strong> right to advance from Tier 1 (Foundation) &rarr; Tier 2 (Standard) &rarr; Tier 3 (Exam Synthesis).
         </div>
         <div class="guide-step">
           <strong>3. Syntax &amp; Notation Guide</strong>
@@ -523,7 +523,7 @@
           <div class="pill-row">
             <span class="pill pill-tier" id="tierBadge">Tier 1</span>
             <span class="pill pill-ao" id="aoBadge">AO1</span>
-            <span class="pill pill-streak" id="streakBadge">Streak: 0 / 2</span>
+            <span class="pill pill-streak" id="streakBadge">Streak: 0 / 3</span>
           </div>
         </div>
 
@@ -573,8 +573,8 @@
       "6.2": { title: "Topic 6.2 Discrete Random Variables", file: "questions/topic_6_2.js" },
       "6.3": { title: "Topic 6.3 Normal Distribution", file: "questions/topic_6_3.js" },
       "6.4": { title: "Topic 6.4 Sampling", file: "questions/topic_6_4.js" },
-      "6.5": { title: "Topic 6.5 Hypothesis Testing", file: "questions/topic_6_5.js"},
-      "6.6": { title: "Topic 6.6 Correlation & Regression", file: "questions/topic_6_6.js"}
+      "6.5": { title: "Topic 6.5 Hypothesis Testing", file: "questions/topic_6_5.js" },
+      "6.6": { title: "Topic 6.6 Correlation & Regression", file: "questions/topic_6_6.js" }
     };
 
     const STORAGE_KEY = "h2math_9758_modular_mastery_v1";
@@ -586,6 +586,16 @@
     let currentQuestion = null;
     let selectedMcqIdx = null;
     let defaultQuestionCardHTML = "";
+
+    // Dynamic streak target: reads recommendedMasteryStreak from topic JS, else 3 if >= 5 qns/skill, else 2
+    function getTargetStreak() {
+      if (!currentBank) return 3;
+      if (typeof currentBank.recommendedMasteryStreak === "number") {
+        return currentBank.recommendedMasteryStreak;
+      }
+      const avgQuestionsPerSkill = currentBank.questions.length / Math.max(1, currentBank.skills.length);
+      return avgQuestionsPerSkill >= 5 ? 3 : 2;
+    }
 
     function loadAllProgress() {
       try {
@@ -704,6 +714,12 @@
       }
 
       currentBank = bank;
+      const targetStreak = getTargetStreak();
+      const guideReqEl = document.getElementById("guideStreakRequirement");
+      if (guideReqEl) {
+        guideReqEl.textContent = `${targetStreak} consecutive answers`;
+      }
+
       getTopicState(currentTopicId, bank.skills);
       activeSkillId = bank.skills[0].id;
       document.getElementById("sidebarTopicTitle").textContent = `${bank.topicTitle} • Skill Tree`;
@@ -720,6 +736,7 @@
 
     function renderSkillTree() {
       const topicState = getTopicState(currentTopicId, currentBank.skills);
+      const targetStreak = getTargetStreak();
       const container = document.getElementById("skillList");
       container.innerHTML = "";
 
@@ -746,7 +763,7 @@
           </div>
           <div class="skill-meta">
             <span>${statusBadge}</span>
-            <span>${prog.solvedIds.length}/${qCount} Qns • Streak: ${prog.streak}/2</span>
+            <span>${prog.solvedIds.length}/${qCount} Qns • Streak: ${prog.streak}/${targetStreak}</span>
           </div>
         `;
 
@@ -769,6 +786,7 @@
       const topicState = getTopicState(currentTopicId, currentBank.skills);
       const skill = currentBank.skills.find(s => s.id === activeSkillId);
       const prog = topicState.skills[activeSkillId];
+      const targetStreak = getTargetStreak();
       selectedMcqIdx = null;
 
       const targetTier = tierFilter === "adaptive" ? prog.tier : tierFilter;
@@ -788,7 +806,7 @@
       const tierNames = { 1: "Tier 1 • Foundation", 2: "Tier 2 • Standard Tutorial", 3: "Tier 3 • Exam Synthesis" };
       document.getElementById("tierBadge").textContent = tierNames[currentQuestion.tier] || `Tier ${currentQuestion.tier}`;
       document.getElementById("aoBadge").textContent = currentQuestion.ao;
-      document.getElementById("streakBadge").textContent = `Streak: ${prog.streak} / 2`;
+      document.getElementById("streakBadge").textContent = `Streak: ${prog.streak} / ${targetStreak}`;
 
       const promptEl = document.getElementById("questionPrompt");
       promptEl.innerHTML = currentQuestion.promptHtml;
@@ -866,6 +884,7 @@
       const topicState = getTopicState(currentTopicId, currentBank.skills);
       const skill = currentBank.skills.find(s => s.id === activeSkillId);
       const prog = topicState.skills[activeSkillId];
+      const targetStreak = getTargetStreak();
       let allCorrect = true;
       let specificTrapMsg = null;
 
@@ -908,7 +927,7 @@
         }
 
         let promoNote = "";
-        if (prog.streak >= 2 && prog.tier < 3) {
+        if (prog.streak >= targetStreak && prog.tier < 3) {
           prog.tier += 1;
           prog.streak = 0;
           promoNote = ` <strong>Level Up!</strong> You have been promoted to <strong>Tier ${prog.tier}</strong>.`;
@@ -935,7 +954,7 @@
 
       saveAllProgress();
       renderSkillTree();
-      document.getElementById("streakBadge").textContent = `Streak: ${prog.streak} / 2`;
+      document.getElementById("streakBadge").textContent = `Streak: ${prog.streak} / ${targetStreak}`;
       document.getElementById("submitBtn").style.display = "none";
       document.getElementById("skipBtn").style.display = "none";
       document.getElementById("nextBtn").style.display = "inline-block";
