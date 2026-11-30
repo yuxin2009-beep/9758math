@@ -3692,7 +3692,7 @@ Since <em>r</em> is very close to +1, there is a <strong>strong positive linear 
         <div class="interactive-wrapper">
           <div class="interactive-toolbar">
             <span style="font-size:0.86rem; font-weight:800; color:#1e293b;">
-              Step 2 &bull; Interactive Visual Lab: ${formatMathHTML(lesson.label)}
+              ${isSummaryTopic ? "Step 1" : "Step 2"} &bull; Interactive Visual Lab: ${formatMathHTML(lesson.label)}
             </span>
             <a class="open-tab-link" href="${lesson.file}" target="_blank" rel="noopener">
               Open Fullscreen Lab &#8599;
