@@ -3510,53 +3510,52 @@ Since <em>r</em> is very close to +1, there is a <strong>strong positive linear 
       return `<span class="frac"><span class="frac-num">${num.trim()}</span><span class="frac-den">${den.trim()}</span></span>`;
     }
 
-    function formatMathHTML(htmlStr) {
-      if (!htmlStr) return "";
-      const parts = htmlStr.split(/(<[^>]+>)/g);
-      return parts.map(part => {
-        if (part.startsWith("<")) return part;
+    function formatMathHTML(raw) {
+  if (raw == null) return "";
+  const str = String(raw);
+  const parts = str.split(/(<[^>]+>)/g);
+  let inCode = false;
 
-        let s = part;
-        const protectedTokens = [];
-        const protect = (match) => {
-          const id = `__PROT_${protectedTokens.length}__`;
-          protectedTokens.push(match);
-          return id;
-        };
-
-        // Protect URLs, file paths, and non-math slash phrases
-        s = s.replace(/https?:\/\/[^\s<]+/g, protect);
-        s = s.replace(/interactives\/[^\s<]+/g, protect);
-        s = s.replace(/\b(?:and\/or|or\/and|below\/above|above\/below|least\/greatest|numerator\/denominator|modulus\/argument|polar\/modulus-argument|parallelogram\/triangle|increasing\/decreasing|maximum\/minimum|linear\/quadratic|row\/column|yes\/no|true\/false|sufficient\/insufficient)\b/gi, protect);
-
-        // Exponents: e^{1.2 + 0.5x}, r^{n−1}, e^x, 0.4^n
-        s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
-        s = s.replace(/([A-Za-z0-9\)])\^([A-Za-z0-9−\-]+)/g, "$1<sup>$2</sup>");
-
-        // Subscripts: u_{n+1}, S_{xx}, D_{f⁻¹}, R_f, u_n, z_D
-        s = s.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
-        s = s.replace(/([A-Za-zΑ-Ωα-ω])_([A-Za-z0-9∞]+)/g, "$1<sub>$2</sub>");
-
-        // Stacked Fractions: [a]/[b], (a)/(b), |a|/|b|, (a)/b, a/(b), |a|/b, and a/b
-        s = s.replace(/\[([^\[\]]+)\]\s*\/\s*\[([^\[\]]+)\]/g, (_, n, d) => fracHTML(n, d));
-        s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, (_, n, d) => fracHTML(n, d));
-        s = s.replace(/(\|[^|]+\|)\s*\/\s*(\|[^|]+\|)/g, (_, n, d) => fracHTML(n, d));
-        s = s.replace(/\(([^()]+)\)([²³⁴ⁿ]?)\s*\/\s*([A-Za-z0-9√π∞σμ₀₁₂₃₄₅₆₇₈₉]+(?:<sub>[^<]+<\/sub>|<sup>[^<]+<\/sup>|[²³⁴ⁿ])?)/g,
-          (_, n, sup, d) => fracHTML(`(${n})${sup}`, d));
-        s = s.replace(/([A-Za-z0-9√π∞σμ]+(?:<sub>[^<]+<\/sub>|<sup>[^<]+<\/sup>|[²³⁴ⁿ])?)\s*\/\s*\(([^()]+)\)([²³⁴ⁿ]?)/g,
-          (_, n, d, sup) => fracHTML(n, sup ? `(${d})${sup}` : d));
-        s = s.replace(/(\|[^|]+\|)\s*\/\s*([A-Za-z0-9√π∞σμ|]+(?:<sub>[^<]+<\/sub>|<sup>[^<]+<\/sup>|[²³⁴ⁿ])?)/g,
-          (_, n, d) => fracHTML(n, d));
-        s = s.replace(/(^|[\s(=<>+\-−×·,;:\[])([−\-]?(?:[0-9]+(?:\.[0-9]+)?|[A-Za-zπσμ√]+)(?:<sub>[^<]+<\/sub>|<sup>[^<]+<\/sup>|[²³⁴ⁿ√0-9A-Za-zπσμ])*)\s*\/\s*([−\-]?(?:[0-9]+(?:\.[0-9]+)?|[A-Za-zπσμ√]+)(?:<sub>[^<]+<\/sub>|<sup>[^<]+<\/sup>|[²³⁴ⁿ√0-9A-Za-zπσμ])*)(?=[\s).,;:\]=<>+\-−×·!?]|$)/g,
-          (match, prefix, n, d) => {
-            if (/^(?:km|m|cm|kg|g)$/i.test(n) && /^(?:h|hr|s|min)$/i.test(d)) return match;
-            return `${prefix}${fracHTML(n, d)}`;
-          });
-
-        s = s.replace(/__PROT_(\d+)__/g, (_, idx) => protectedTokens[Number(idx)]);
-        return s;
-      }).join("");
+  return parts.map(part => {
+    if (part.startsWith("<")) {
+      if (/^<code\b/i.test(part)) inCode = true;
+      else if (/^<\/code>/i.test(part)) inCode = false;
+      return part;
     }
+    if (inCode) return part;
+
+    const protectedTokens = [];
+    const protect = (m) => {
+      const idx = protectedTokens.push(m) - 1;
+      return `@@TOK${idx}@@`;
+    };
+
+    let s = part;
+    s = s.replace(/https?:\/\/[^\s<>"']+/g, protect);
+    s = s.replace(/interactives\/[^\s<>"']+/g, protect);
+
+    s = s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
+    s = s.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
+
+    s = s.replace(/([A-Za-z0-9)\]])\^(-?\d+|[a-zA-Z])/g, "$1<sup>$2</sup>");
+    s = s.replace(/([A-Za-z0-9)\]])_(\d+|[a-zA-Z])/g, "$1<sub>$2</sub>");
+
+    s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, (_, num, den) => makeFracHTML(num, den));
+
+    s = s.replace(/(^|[\s(=<>+\-−×·,;:\[])([A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰⁺⁻]+|\([^()]+\))\s*\/\s*([A-Za-z0-9²³⁴⁵⁶⁷⁸⁹⁰⁺⁻]+|\([^()]+\))(?=[\s).,;:\]<>+\-−×·!?]|$)/g, (match, pre, num, den) => {
+      if (/^(and|or|either|neither|yes|no|true|false|pass|fail|if|then)$/i.test(num) || /^(and|or|either|neither|yes|no|true|false|pass|fail|if|then)$/i.test(den)) {
+        return match;
+      }
+      if (/^\d{1,2}$/.test(num) && /^\d{1,2}$/.test(den) && Number(den) > 12) {
+        return match;
+      }
+      return `${pre}${makeFracHTML(num, den)}`;
+    });
+
+    s = s.replace(/@@TOK(\d+)@@/g, (_, idx) => protectedTokens[Number(idx)]);
+    return s;
+  }).join("");
+}
     let currentTopic = "1.1";
     let currentLessonIdx = 0;
 
