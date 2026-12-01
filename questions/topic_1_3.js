@@ -54,8 +54,13 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["x<=-3/2or1/2<x<=3/2", "x<=-1.5or0.5<x<=1.5"],
-          placeholder: "e.g. x<=-3/2 or 1/2<x<=3/2",
+          accepted: [
+            "x<=-3/2or1/2<x<=3/2",
+            "x<=-1.5or0.5<x<=1.5",
+            "1/2<x<=3/2orx<=-3/2",
+            "0.5<x<=1.5orx<=-1.5"
+          ],
+          placeholder: "Enter range in x (use <=, >=, or)",
           hint: "Do not cross-multiply by (2x - 1).",
           symbols: ["<=", ">=", "<", ">", "/", "-"],
           traps: [
@@ -85,8 +90,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["-5<=x<-2orx>1"],
-          placeholder: "e.g. -5<=x<-2 or x>1",
+          accepted: ["-5<=x<-2orx>1", "x>1or-5<=x<-2"],
+          placeholder: "Enter range in x (use <=, >=, or)",
           symbols: ["<=", ">=", "<", ">", "-"]
         }
       ],
@@ -109,8 +114,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["-4<x<=-1orx>=6"],
-          placeholder: "e.g. -4<x<=-1 or x>=6",
+          accepted: ["-4<x<=-1orx>=6", "x>=6or-4<x<=-1"],
+          placeholder: "Enter range in x (use <=, >=, or)",
           symbols: ["<=", ">=", "<", ">", "-"]
         }
       ],
@@ -134,7 +139,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["x=-1orx>1/2", "x>1/2orx=-1", "x=-1orx>0.5", "x>0.5orx=-1"],
-          placeholder: "e.g. x=-1 or x>1/2",
+          placeholder: "Enter range and/or isolated values of x",
           hint: "Check whether any isolated point makes the numerator zero!",
           symbols: ["<=", ">=", "<", ">", "=", "/", "-"],
           traps: [
@@ -165,8 +170,12 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["x<-2or-√3<=x<=√3orx>3", "x<-2or-√(3)<=x<=√(3)orx>3"],
-          placeholder: "e.g. x<-2 or -sqrt(3)<=x<=sqrt(3) or x>3",
+          accepted: [
+            "x<-2or-√3<=x<=√3orx>3",
+            "x<-2or-√(3)<=x<=√(3)orx>3",
+            "x<-2or-sqrt(3)<=x<=sqrt(3)orx>3"
+          ],
+          placeholder: "Enter exact range in x (use √ or sqrt())",
           symbols: ["√", "<=", ">=", "<", ">", "-"]
         }
       ],
@@ -189,8 +198,12 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["x<-7or-3-√5<=x<=-3+√5orx>2", "x<-7or-3-√(5)<=x<=-3+√(5)orx>2"],
-          placeholder: "e.g. x<-7 or -3-sqrt(5)<=x<=-3+sqrt(5) or x>2",
+          accepted: [
+            "x<-7or-3-√5<=x<=-3+√5orx>2",
+            "x<-7or-3-√(5)<=x<=-3+√(5)orx>2",
+            "x<-7or-3-sqrt(5)<=x<=-3+sqrt(5)orx>2"
+          ],
+          placeholder: "Enter exact range in x (use √ or sqrt())",
           symbols: ["√", "<=", ">=", "<", ">", "-"]
         }
       ],
@@ -215,7 +228,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["x<-2or0<x<2orx>2", "x<-2or0<x<2,x>2"],
-          placeholder: "e.g. x<-2 or 0<x<2 or x>2",
+          placeholder: "Enter range in x (use <, >, or)",
           hint: "Careful: x = 2 makes the denominator zero!",
           symbols: ["<", ">", "-", "≠"],
           traps: [
@@ -246,8 +259,14 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["x=-2or3-√2<x<3+√2", "3-√2<x<3+√2orx=-2", "x=-2or3-√(2)<x<3+√(2)"],
-          placeholder: "e.g. x=-2 or 3-sqrt(2)<x<3+sqrt(2)",
+          accepted: [
+            "x=-2or3-√2<x<3+√2",
+            "3-√2<x<3+√2orx=-2",
+            "x=-2or3-√(2)<x<3+√(2)",
+            "x=-2or3-sqrt(2)<x<3+sqrt(2)",
+            "3-sqrt(2)<x<3+sqrt(2)orx=-2"
+          ],
+          placeholder: "Enter exact range and/or isolated values of x",
           symbols: ["√", "<=", ">=", "<", ">", "=", "-"]
         }
       ],
@@ -271,8 +290,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$ (in terms of $a$):",
           type: "text",
-          accepted: ["x<1orx>a"],
-          placeholder: "e.g. x<1 or x>a",
+          accepted: ["x<1orx>a", "x>aorx<1"],
+          placeholder: "Enter range in terms of a",
           symbols: ["<=", ">=", "<", ">", "-"]
         }
       ],
@@ -297,8 +316,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$ (in terms of $k$):",
           type: "text",
-          accepted: ["x<-korx>-1"],
-          placeholder: "e.g. x<-k or x>-1",
+          accepted: ["x<-korx>-1", "x>-1orx<-k"],
+          placeholder: "Enter range in terms of k",
           symbols: ["<", ">", "-"]
         }
       ],
@@ -325,7 +344,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["2<=x<=8"],
-          placeholder: "e.g. 2<=x<=8",
+          placeholder: "Enter range in x",
           symbols: ["<=", ">=", "<", ">", "-"]
         }
       ],
@@ -349,8 +368,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["x<7/6orx>8/3"],
-          placeholder: "e.g. x<7/6 or x>8/3",
+          accepted: ["x<7/6orx>8/3", "x>8/3orx<7/6"],
+          placeholder: "Enter range in x (use <, >, or)",
           symbols: ["<", ">", "/", "-"]
         }
       ],
@@ -374,7 +393,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Exact range of values of $x$:",
           type: "text",
           accepted: ["-3/2<=x<=-1", "-1.5<=x<=-1"],
-          placeholder: "e.g. -3/2<=x<=-1",
+          placeholder: "Enter exact range in x",
           symbols: ["<=", ">=", "/", "-"]
         }
       ],
@@ -398,7 +417,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["-1.5<=x<=-0.5orx=1", "-3/2<=x<=-1/2orx=1", "x=1or-1.5<=x<=-0.5", "x=1or-3/2<=x<=-1/2"],
-          placeholder: "e.g. -1.5<=x<=-0.5 or x=1",
+          placeholder: "Enter range and/or isolated values of x",
           hint: "Sketch y = 3 - |1 - x^2| and y = (x + 5)/2, or split into cases.",
           symbols: ["<=", ">=", "=", "/", "-"]
         }
@@ -425,13 +444,17 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["3-√19<x<4or4<x<3+√19", "3-√(19)<x<4or4<x<3+√(19)"],
-          placeholder: "e.g. 3-sqrt(19)<x<4 or 4<x<3+sqrt(19)",
+          accepted: [
+            "3-√19<x<4or4<x<3+√19",
+            "3-√(19)<x<4or4<x<3+√(19)",
+            "3-sqrt(19)<x<4or4<x<3+sqrt(19)"
+          ],
+          placeholder: "Enter exact range in x (use √ or sqrt())",
           hint: "Check whether the line touches the reflected vertex/branch at x = 4!",
           symbols: ["√", "<", ">", "-"],
           traps: [
             {
-              match: ["3-√19<x<3+√19", "3-√(19)<x<3+√(19)"],
+              match: ["3-√19<x<3+√19", "3-√(19)<x<3+√(19)", "3-sqrt(19)<x<3+sqrt(19)"],
               msg: "Close! At $x = 4$, $|4^2 - 7(4) + 3| = 9$ and $13 - 4 = 9$, so the line is tangent at $x = 4$. Since the inequality is strict ($<$), $x = 4$ must be excluded."
             }
           ]
@@ -459,7 +482,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["5/3<=x<=7/3orx=-2", "x=-2or5/3<=x<=7/3"],
-          placeholder: "e.g. 5/3<=x<=7/3 or x=-2",
+          placeholder: "Enter range and/or isolated values of x",
           symbols: ["<=", ">=", "=", "/", "-"]
         }
       ],
@@ -486,9 +509,11 @@ window.TOPIC_BANKS["1.3"] = {
           accepted: [
             "x<(5-√10)/3or5/3<x<2or2<x<(5+√10)/3",
             "x<5/3-√10/3or5/3<x<2or2<x<5/3+√10/3",
-            "x<5/3-√(10)/3or5/3<x<2or2<x<5/3+√(10)/3"
+            "x<5/3-√(10)/3or5/3<x<2or2<x<5/3+√(10)/3",
+            "x<(5-sqrt(10))/3or5/3<x<2or2<x<(5+sqrt(10))/3",
+            "x<5/3-sqrt(10)/3or5/3<x<2or2<x<5/3+sqrt(10)/3"
           ],
-          placeholder: "e.g. x<(5-sqrt(10))/3 or 5/3<x<2 or 2<x<(5+sqrt(10))/3",
+          placeholder: "Enter exact range in x (use √ or sqrt())",
           symbols: ["√", "<", ">", "/", "-"]
         }
       ],
@@ -516,11 +541,12 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$ (in terms of $a$ and $b$):",
           type: "text",
           accepted: [
-            "a-√(2/b)<x<aor a<x<a+√(2/b)",
             "a-√(2/b)<x<aora<x<a+√(2/b)",
-            "a-√(2/b)<x<a+√(2/b),x≠a"
+            "a-√(2/b)<x<a+√(2/b),x≠a",
+            "a-sqrt(2/b)<x<aora<x<a+sqrt(2/b)",
+            "a-sqrt(2/b)<x<a+sqrt(2/b),x≠a"
           ],
-          placeholder: "e.g. a-sqrt(2/b)<x<a or a<x<a+sqrt(2/b)",
+          placeholder: "Enter range in terms of a and b",
           hint: "Remember x = a is undefined!",
           symbols: ["√", "<", ">", "/", "-", "≠"]
         }
@@ -545,7 +571,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $a$:",
           type: "text",
           accepted: ["9"],
-          placeholder: "e.g. 9",
+          placeholder: "Enter integer or fraction",
           symbols: []
         },
         {
@@ -553,7 +579,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $b$:",
           type: "text",
           accepted: ["4"],
-          placeholder: "e.g. 4",
+          placeholder: "Enter integer or fraction",
           symbols: []
         },
         {
@@ -561,7 +587,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $m$:",
           type: "text",
           accepted: ["1"],
-          placeholder: "e.g. 1",
+          placeholder: "Enter integer or fraction",
           symbols: []
         }
       ],
@@ -588,7 +614,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $k$:",
           type: "text",
           accepted: ["3<k<=10"],
-          placeholder: "e.g. 3<k<=10",
+          placeholder: "Enter range in k",
           symbols: ["<=", ">=", "<", ">"]
         }
       ],
@@ -617,8 +643,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["ln(1/2)<x<=ln(3/2)", "-ln2<x<=ln(3/2)", "-ln(2)<x<=ln(3/2)"],
-          placeholder: "e.g. ln(1/2)<x<=ln(3/2)",
+          accepted: ["ln(1/2)<x<=ln(3/2)", "-ln2<x<=ln(3/2)", "-ln(2)<x<=ln(3/2)", "-ln2<x<=ln3-ln2"],
+          placeholder: "Enter exact range in x (using ln)",
           symbols: ["<=", "<", "/", "-"]
         }
       ],
@@ -642,7 +668,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["x<-5or-4<=x<=4orx>5", "-4<=x<=4orx<-5orx>5"],
-          placeholder: "e.g. x<-5 or -4<=x<=4 or x>5",
+          placeholder: "Enter range in x (use <=, >=, or)",
           symbols: ["<=", ">=", "<", ">", "-"]
         }
       ],
@@ -665,8 +691,14 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Exact range of values of $x$:",
           type: "text",
-          accepted: ["0<x<e^(-1)orx>e^(1/4)", "0<x<1/eorx>e^(1/4)", "0<x<e^-1orx>e^(1/4)"],
-          placeholder: "e.g. 0<x<e^(-1) or x>e^(1/4)",
+          accepted: [
+            "0<x<e^(-1)orx>e^(1/4)",
+            "0<x<1/eorx>e^(1/4)",
+            "0<x<e^-1orx>e^(1/4)",
+            "0<x<e^(-1)orx>e^0.25",
+            "0<x<1/eorx>e^0.25"
+          ],
+          placeholder: "Enter exact range in x (using e)",
           hint: "Remember the domain of ln(x) is x > 0!",
           symbols: ["^", "<", ">", "/", "-"],
           traps: [
@@ -697,7 +729,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["3/2<=x<9", "1.5<=x<9"],
-          placeholder: "e.g. 3/2<=x<9",
+          placeholder: "Enter range in x",
           symbols: ["<=", "<", "/", "-"]
         }
       ],
@@ -721,7 +753,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value(s) of $x$:",
           type: "text",
           accepted: ["x=0", "0"],
-          placeholder: "e.g. x=0",
+          placeholder: "Enter value(s) or range of x",
           symbols: ["=", "-"]
         }
       ],
@@ -748,9 +780,11 @@ window.TOPIC_BANKS["1.3"] = {
           accepted: [
             "θ=-π/2orπ/6<θ<5π/6",
             "-π/2orπ/6<θ<5π/6",
-            "π/6<θ<5π/6orθ=-π/2"
+            "π/6<θ<5π/6orθ=-π/2",
+            "theta=-pi/2orpi/6<theta<5pi/6",
+            "pi/6<theta<5pi/6ortheta=-pi/2"
           ],
-          placeholder: "e.g. θ=-π/2 or π/6<θ<5π/6",
+          placeholder: "Enter exact values/range in θ (using π)",
           symbols: ["π", "<=", "<", ">", "=", "/", "-"]
         }
       ],
@@ -774,8 +808,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["-3<x<-2or2<x<3"],
-          placeholder: "e.g. -3<x<-2 or 2<x<3",
+          accepted: ["-3<x<-2or2<x<3", "2<x<3or-3<x<-2"],
+          placeholder: "Enter range in x (use <, >, or)",
           symbols: ["<", ">", "-"]
         }
       ],
@@ -800,7 +834,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Range of values of $x$:",
           type: "text",
           accepted: ["-2/7<=x<=2/7"],
-          placeholder: "e.g. -2/7<=x<=2/7",
+          placeholder: "Enter range in x",
           hint: "Divide both sides by x^2 (checking x = 0 separately) and substitute 1/|x|.",
           symbols: ["<=", "/", "-"]
         }
@@ -827,8 +861,8 @@ window.TOPIC_BANKS["1.3"] = {
           id: "ans",
           label: "Range of values of $x$:",
           type: "text",
-          accepted: ["-1/3<x<0or1<x<3/2", "-1/3<x<0or1<x<1.5"],
-          placeholder: "e.g. -1/3<x<0 or 1<x<3/2",
+          accepted: ["-1/3<x<0or1<x<3/2", "-1/3<x<0or1<x<1.5", "1<x<3/2or-1/3<x<0"],
+          placeholder: "Enter range in x (use <, >, or)",
           symbols: ["<", ">", "/", "-"]
         }
       ],
@@ -857,9 +891,11 @@ window.TOPIC_BANKS["1.3"] = {
           accepted: [
             "0<x<e^(-1)or1<=x<e",
             "0<x<1/eor1<=x<e",
-            "0<x<e^-1or1<=x<e"
+            "0<x<e^-1or1<=x<e",
+            "1<=x<eor0<x<e^(-1)",
+            "1<=x<eor0<x<1/e"
           ],
-          placeholder: "e.g. 0<x<e^(-1) or 1<=x<e",
+          placeholder: "Enter exact range in x (using e)",
           symbols: ["^", "<=", "<", ">", "/", "-"]
         }
       ],
@@ -887,7 +923,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $a$:",
           type: "text",
           accepted: ["-2"],
-          placeholder: "e.g. -2",
+          placeholder: "Enter value",
           symbols: ["-"]
         },
         {
@@ -895,7 +931,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $b$:",
           type: "text",
           accepted: ["-5"],
-          placeholder: "e.g. -5",
+          placeholder: "Enter value",
           symbols: ["-"]
         },
         {
@@ -903,7 +939,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $c$:",
           type: "text",
           accepted: ["7"],
-          placeholder: "e.g. 7",
+          placeholder: "Enter value",
           symbols: ["-"]
         }
       ],
@@ -929,7 +965,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $a$:",
           type: "text",
           accepted: ["3"],
-          placeholder: "e.g. 3",
+          placeholder: "Enter value",
           symbols: ["-", "/"]
         },
         {
@@ -937,7 +973,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $b$:",
           type: "text",
           accepted: ["-1/2", "-0.5"],
-          placeholder: "e.g. -1/2",
+          placeholder: "Enter value",
           symbols: ["-", "/"]
         },
         {
@@ -945,7 +981,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $c$:",
           type: "text",
           accepted: ["-4"],
-          placeholder: "e.g. -4",
+          placeholder: "Enter value",
           symbols: ["-", "/"]
         }
       ],
@@ -970,7 +1006,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $a$:",
           type: "text",
           accepted: ["1723"],
-          placeholder: "e.g. 1723",
+          placeholder: "Enter value",
           symbols: ["-"]
         },
         {
@@ -978,7 +1014,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $b$:",
           type: "text",
           accepted: ["-6792"],
-          placeholder: "e.g. -6792",
+          placeholder: "Enter value",
           symbols: ["-"]
         },
         {
@@ -986,7 +1022,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $c$:",
           type: "text",
           accepted: ["6892"],
-          placeholder: "e.g. 6892",
+          placeholder: "Enter value",
           symbols: ["-"]
         }
       ],
@@ -1014,7 +1050,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Day 4 earnings ($):",
           type: "text",
           accepted: ["137.50", "137.5", "$137.50"],
-          placeholder: "e.g. 137.50",
+          placeholder: "Enter amount to 2 d.p.",
           hint: "Give your answer to 2 decimal places.",
           symbols: []
         }
@@ -1039,7 +1075,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Equation $y =$:",
           type: "text",
           accepted: ["2x^3+x^2-8x-1", "y=2x^3+x^2-8x-1"],
-          placeholder: "e.g. 2x^3+x^2-8x-1",
+          placeholder: "Enter cubic expression in x",
           symbols: ["^", "+", "-"]
         }
       ],
@@ -1063,7 +1099,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $p$:",
           type: "text",
           accepted: ["1.5", "3/2"],
-          placeholder: "e.g. 1.5",
+          placeholder: "Enter value",
           symbols: ["-", "/"]
         },
         {
@@ -1071,15 +1107,15 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Value of $q$:",
           type: "text",
           accepted: ["-2"],
-          placeholder: "e.g. -2",
-          symbols: ["-", "/"]
+          placeholder: "Enter value",
+          symbols: ["-"]
         },
         {
           id: "r",
           label: "Value of $r$:",
           type: "text",
           accepted: ["6.5", "13/2"],
-          placeholder: "e.g. 6.5",
+          placeholder: "Enter value",
           symbols: ["-", "/"]
         }
       ],
@@ -1107,7 +1143,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Smallest integer $x$:",
           type: "text",
           accepted: ["11"],
-          placeholder: "e.g. 11",
+          placeholder: "Enter integer",
           symbols: []
         }
       ],
@@ -1135,7 +1171,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Seraphina's final score:",
           type: "text",
           accepted: ["42.5", "85/2"],
-          placeholder: "e.g. 42.5",
+          placeholder: "Enter score",
           symbols: ["-", "/"]
         }
       ],
@@ -1162,7 +1198,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Original Senior Citizen ticket price ($):",
           type: "text",
           accepted: ["10", "$10", "10.00"],
-          placeholder: "e.g. 10",
+          placeholder: "Enter price",
           symbols: []
         }
       ],
@@ -1192,7 +1228,7 @@ window.TOPIC_BANKS["1.3"] = {
           label: "Number of tables:",
           type: "text",
           accepted: ["5"],
-          placeholder: "e.g. 5",
+          placeholder: "Enter integer",
           symbols: []
         }
       ],
@@ -1205,4 +1241,3 @@ window.TOPIC_BANKS["1.3"] = {
     }
   ]
 };
-```[cite: 29]
