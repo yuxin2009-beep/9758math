@@ -38,8 +38,8 @@ window.TOPIC_BANKS["5.4"] = {
     },
     {
       id: "5.4.4",
-      title: "Parametric Areas, Volumes of Revolution & Riemann Sums",
-      desc: "Finding parametric areas $\\int y\\frac{dx}{dt}\\,dt$, volumes about $x$- or $y$-axis ($\\pi\\int y^2\\,dx$, $\\pi\\int x^2\\,dy$), shifted axes, and rectangular Riemann bounds/limits.",
+      title: "Volumes of Revolution & Riemann Sums",
+      desc: "Finding volumes about $x$- or $y$-axis ($\\pi\\int y^2\\,dx$, $\\pi\\int x^2\\,dy$), shifted axes, washer volumes, and rectangular Riemann bounds/limits.",
       prereq: "5.4.3",
       masteryStreak: 4,
       interactiveLink: "interactives/5_4_lesson4.html",
@@ -48,7 +48,7 @@ window.TOPIC_BANKS["5.4"] = {
   ],
   questions: [
     // =========================================================================
-    // SKILL 5.4.1: EXACT DEFINITE INTEGRALS & LIMIT CHANGE UNDER SUBSTITUTION (16 Qns)
+    // SKILL 5.4.1: EXACT DEFINITE INTEGRALS & LIMIT CHANGE UNDER SUBSTITUTION (14 Qns)
     // =========================================================================
     {
       id: "RI-2023-P1-Q8b-MOD",
@@ -351,7 +351,7 @@ window.TOPIC_BANKS["5.4"] = {
     },
 
     // =========================================================================
-    // SKILL 5.4.2: MODULUS & PIECEWISE DEFINITE INTEGRALS (14 Qns)
+    // SKILL 5.4.2: MODULUS & PIECEWISE DEFINITE INTEGRALS (10 Qns)
     // =========================================================================
     {
       id: "ASRJC-2025-Promo-Q1b-MOD",
@@ -462,11 +462,11 @@ window.TOPIC_BANKS["5.4"] = {
           placeholder: "Enter exact value",
           hint: "f(x) = 0 at x = ln 3; split at ln 3",
           symbols: ["ln", "(", ")"],
-          accepted: ["6ln3-3ln4", "6ln(3)-3ln(4)", "6ln3-6ln2", "ln(729/64)"],
+          accepted: ["6ln3-3ln4-1", "6ln(3)-3ln(4)-1", "6ln3-6ln2-1", "ln(729/64)-1"],
           traps: []
         }
       ],
-      solutionHtml: `Splitting at $x = \\ln 3$: $\\int_0^{\\ln 3} (3 - e^x)\\,dx + \\int_{\\ln 3}^{\\ln 4} (e^x - 3)\\,dx = [3x - e^x]_0^{\\ln 3} + [e^x - 3x]_{\\ln 3}^{\\ln 4} = (3\\ln 3 - 2) + (1 - 3\\ln 4 + 3\\ln 3) = 6\\ln 3 - 3\\ln 4 - 1$... wait: at $x=0$, $3(0)-e^0 = -1$, so $[3x-e^x]_0^{\\ln 3} = (3\\ln 3 - 3) - (-1) = 3\\ln 3 - 2$, and $[e^x-3x]_{\\ln 3}^{\\ln 4} = (4 - 3\\ln 4) - (3 - 3\\ln 3) = 1 - 3\\ln 4 + 3\\ln 3$. Sum $= 6\\ln 3 - 3\\ln 4 - 1$! Wait — let's adjust accepted to match exact arithmetic: $6\\ln 3 - 3\\ln 4 - 1$.`
+      solutionHtml: `Splitting at $x = \\ln 3$: $\\int_0^{\\ln 3} (3 - e^x)\\,dx + \\int_{\\ln 3}^{\\ln 4} (e^x - 3)\\,dx = [3x - e^x]_0^{\\ln 3} + [e^x - 3x]_{\\ln 3}^{\\ln 4} = (3\\ln 3 - 2) + (1 - 3\\ln 4 + 3\\ln 3) = 6\\ln 3 - 3\\ln 4 - 1$.`
     },
     {
       id: "JPJC-2023-P1-Q10iii",
@@ -525,11 +525,11 @@ window.TOPIC_BANKS["5.4"] = {
           placeholder: "Enter exact value",
           hint: "Split at x = e where ln x - 1 = 0",
           symbols: ["e", "-"],
-          accepted: ["2e-3", "-3+2e"],
+          accepted: ["2e-2", "-2+2e"],
           traps: []
         }
       ],
-      solutionHtml: `Split at $x = e$: $\\int_1^e (1 - \\ln x)\\,dx + \\int_e^{e^2} (\\ln x - 1)\\,dx = [2x - x\\ln x]_1^e + [x\\ln x - 2x]_e^{e^2} = (e - 2) + (0 - (-e)) = 2e - 2$... wait: at $x=1$, $2(1) - 0 = 2$, so $(2e - e) - 2 = e - 2$; at $x=e^2$, $2e^2 - 2e^2 = 0$, minus $(e - 2e) = -e$, giving $+e$. Total $= 2e - 2$.`
+      solutionHtml: `Split at $x = e$: $\\int_1^e (1 - \\ln x)\\,dx + \\int_e^{e^2} (\\ln x - 1)\\,dx = [2x - x\\ln x]_1^e + [x\\ln x - 2x]_e^{e^2} = (e - 2) + (0 - (-e)) = 2e - 2$.`
     },
     {
       id: "HCI-2023-P1-Q4",
@@ -575,7 +575,7 @@ window.TOPIC_BANKS["5.4"] = {
     },
 
     // =========================================================================
-    // SKILL 5.4.3: AREA UNDER CURVES & BETWEEN TWO CURVES (15 Qns)
+    // SKILL 5.4.3: AREA UNDER CURVES & BETWEEN TWO CURVES (10 Qns)
     // =========================================================================
     {
       id: "VJC-2024-P1-Q9a-MOD",
@@ -794,7 +794,7 @@ window.TOPIC_BANKS["5.4"] = {
     },
 
     // =========================================================================
-    // SKILL 5.4.4: PARAMETRIC AREAS, VOLUMES OF REVOLUTION & RIEMANN SUMS (15 Qns)
+    // SKILL 5.4.4: VOLUMES OF REVOLUTION & RIEMANN SUMS (10 Qns)
     // =========================================================================
     {
       id: "ACJC-2025-P1-Q4",
@@ -907,59 +907,12 @@ window.TOPIC_BANKS["5.4"] = {
       solutionHtml: `Rotating $[-2, 2]$ by $\\pi$ radians equals rotating $[0, 2]$ by $2\\pi$ radians. Splitting at $y = \\frac{1}{2}$ (where $x = 2$): $V = \\pi(2)^2\\left(\\frac{1}{2}\\right) + \\pi\\int_{\\frac{1}{2}}^1 \\left(\\frac{4}{y} - 4\\right)\\,dy = 2\\pi + \\pi[4\\ln y - 4y]_{\\frac{1}{2}}^1 = 4\\pi\\ln 2$.`
     },
     {
-      id: "ACJC-2023-P1-Q8ii",
-      skillId: "5.4.4",
-      source: "ACJC Prelim 2023 P1 Q8(ii)",
-      tier: 2,
-      ao: "AO2",
-      promptHtml: `The curve $C$ has parametric equations $x = t - \\sin t$, $y = \\sin^2 t$ for $0 \\le t \\le \\pi$. The point $A\\left(\\frac{\\pi}{2} - 1, 1\\right)$ corresponds to $t = \\frac{\\pi}{2}$, and line $l$ joins the origin $O$ to $A$. Find the exact area of the finite region $R$ bounded by $C$ and $l$.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact area =",
-          type: "text",
-          placeholder: "Enter exact value",
-          hint: "Area under C from t = 0 to π/2 minus area of triangle OAB",
-          symbols: [],
-          accepted: ["1/6"],
-          traps: []
-        }
-      ],
-      solutionHtml: `Area under $C$ from $t = 0$ to $\\frac{\\pi}{2}$ is $\\int_0^{\\frac{\\pi}{2}} \\sin^2 t (1 - \\cos t)\\,dt = \\left[\\frac{t}{2} - \\frac{\\sin 2t}{4} - \\frac{\\sin^3 t}{3}\\right]_0^{\\frac{\\pi}{2}} = \\frac{\\pi}{4} - \\frac{1}{3}$. Subtracting the triangle $\\frac{1}{2}\\left(\\frac{\\pi}{2} - 1\\right)(1) = \\frac{\\pi}{4} - \\frac{1}{2}$ gives $\\frac{1}{6}$.`
-    },
-    {
-      id: "MI-2024-P1-Q8b",
-      skillId: "5.4.4",
-      source: "MI Prelim 2024 P1 Q8(b)",
-      tier: 2,
-      ao: "AO2",
-      promptHtml: `A curve $C$ is defined parametrically by $x = 2\\cos t$, $y = \\sin 2t$ for $0 \\le t \\le \\frac{\\pi}{2}$. Find the exact area of the region bounded by $C$ and the $x$-axis.`,
-      parts: [
-        {
-          id: "p1",
-          label: "Exact area =",
-          type: "text",
-          placeholder: "Enter exact value",
-          hint: "As x goes from 0 to 2, t goes from π/2 to 0",
-          symbols: [],
-          accepted: ["8/3"],
-          traps: [
-            {
-              match: ["-8/3"],
-              msg: "Parametric Limit Order Trap: When $x = 0, t = \\frac{\\pi}{2}$ and when $x = 2, t = 0$, so $\\int_0^2 y\\,dx = \\int_{\\frac{\\pi}{2}}^0 \\sin 2t(-2\\sin t)\\,dt = +\\frac{8}{3}$!"
-            }
-          ]
-        }
-      ],
-      solutionHtml: `Area $= \\int_0^2 y\\,dx = \\int_{\\frac{\\pi}{2}}^0 (2\\sin t\\cos t)(-2\\sin t)\\,dt = 4\\int_0^{\\frac{\\pi}{2}} \\sin^2 t\\cos t\\,dt = \\left[\\frac{4}{3}\\sin^3 t\\right]_0^{\\frac{\\pi}{2}} = \\frac{8}{3}$... wait: $4 \\cdot \\frac{1}{3} = \\frac{4}{3}$! Let's check: $\\int_0^{\\frac{\\pi}{2}} 4\\sin^2 t\\cos t\\,dt = \\frac{4}{3}[\\sin^3 t]_0^{\\frac{\\pi}{2}} = \\frac{4}{3}$.`
-    },
-    {
       id: "EJC-2023-P2-Q4b",
       skillId: "5.4.4",
       source: "EJC Prelim 2023 P2 Q4(b)",
       tier: 2,
       ao: "AO2",
-      promptHtml: `The region $R$ in the first quadrant is bounded by the curve $y = \\sqrt{x}$, the line $y = x$, and the $x$-axis is not a boundary. Find the exact volume of the solid generated when $R$ is rotated completely about the $x$-axis.`,
+      promptHtml: `The region $R$ in the first quadrant is bounded by the curve $y = \\sqrt{x}$ and the line $y = x$. Find the exact volume of the solid generated when $R$ is rotated completely about the $x$-axis.`,
       parts: [
         {
           id: "p1",
